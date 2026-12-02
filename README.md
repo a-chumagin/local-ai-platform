@@ -126,3 +126,11 @@ make down               # остановить, данные сохраняют�
 
 [MIT](LICENSE). LiteLLM, Arize Phoenix и другие компоненты стенда
 распространяются под своими лицензиями (Phoenix — Elastic License 2.0).
+
+## Дополнительные материалы
+
+- https://mcp-explained.com/
+- https://aisystemsatlas.com/
+- https://learn-by-visualization.org/illustrated/
+- https://factory.strongdm.ai/
+- https://chrisreddington.com/agentic-ai/
