@@ -1,0 +1,87 @@
+{
+  "slow": {
+    "latency_ms": 3500,
+    "call": {
+      "status": 200,
+      "model": "support-fast",
+      "error_type": null,
+      "upstream_status": null,
+      "slower_than_threshold": true,
+      "duration_ms": 3528
+    },
+    "alerts": [
+      {
+        "alert_type": "llm_too_slow",
+        "level": "Low",
+        "count": 1,
+        "marks": {
+          "support-fast": true,
+          "alpha-app": true,
+          "Alerting threshold: 3s": true
+        },
+        "alert_text": "`Responses are slow - 3.51s response time > Alerting threshold: 3s`"
+      }
+    ],
+    "duration_ms": 261
+  },
+  "errors": {
+    "status": 500,
+    "call": {
+      "status": 502,
+      "model": null,
+      "error_type": "upstream_error",
+      "upstream_status": 500,
+      "duration_ms": 5436
+    },
+    "mock": {
+      "primary": {
+        "requests": 3,
+        "injected": 3
+      }
+    },
+    "alerts": [
+      {
+        "alert_type": "llm_exceptions",
+        "level": "High",
+        "count": 1,
+        "marks": {
+          "support-fast": true,
+          "Injected provider failure": true
+        },
+        "alert_text": "LLM API call failed: `litellm.InternalServerError: InternalServerError: OpenAIException - Injected provider failure."
+      }
+    ],
+    "duration_ms": 522
+  },
+  "budget": {
+    "alias": "alert-budget-demo",
+    "max_budget": 0.05,
+    "calls": [
+      {
+        "status": 200,
+        "cost_usd": 0.0552,
+        "error_type": null
+      },
+      {
+        "status": 429,
+        "cost_usd": null,
+        "error_type": "budget_exceeded"
+      }
+    ],
+    "alerts": [
+      {
+        "alert_type": "budget_alerts",
+        "level": "High",
+        "count": 1,
+        "marks": {
+          "alert-budget-demo": true,
+          "Budget Crossed": true
+        },
+        "alert_text": "Key Budget: Budget Crossed"
+      }
+    ],
+    "duration_ms": 769
+  },
+  "alerts_seen": true,
+  "secrets_in_alerts": []
+}

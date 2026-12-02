@@ -1,0 +1,125 @@
+D05 · Отказ провайдера: retry, fallback, ограниченный отказ, восстановление
+===========================================================================
+Что показываем: Провайдер отказывает. Gateway повторяет запрос (retry),
+переключается на резервный deployment (fallback), а когда отказали оба —
+возвращает ошибку за ограниченное число вызовов. После восстановления основной
+deployment снова отвечает.
+
+Шаги:
+  1. Сброс режима mock-провайдера в ok; ключи демо-команд на месте (seed);
+     основной deployment не в cooldown.
+  2. Акт 1 — кратковременный сбой: primary отвечает 503 на 2 запроса, затем
+     ok. Запрос к support-smart через gateway (alpha-app).
+  3. Акт 2 — primary лежит: 503 на каждый запрос. Тот же запрос через gateway.
+  4. Акт 3 — тот же запрос, резерв выключен: mock как в акте 2 (503 на каждый
+     запрос к primary), запрос акта 2 плюс одно поле тела disable_fallbacks:
+     true. Перед запросом — ожидание, пока шлюз забудет сбои акта 2 (до 16 с).
+  5. Акт 4 — лежат оба deployment: 503 на primary и backup. POST /analyze
+     через приложение.
+  6. Акт 5 — восстановление: primary снова отвечает 503; запросы через
+     gateway, пока шлюз не оборвёт запрос раньше 3 попыток на primary (primary
+     в cooldown, запрос обслуживает backup). Затем mock-провайдер в ok и
+     запросы раз в секунду, пока не ответит primary.
+
+Результат:
+  Счётчики mock: вызовов/из них сбоев; retries и fallbacks — заголовки gateway.
+
+  Акт            HTTP  Ответил  retries  fallbacks  primary  backup
+  -------------  ----  -------  -------  ---------  -------  ------
+  1 сбой          200  primary  2        0          3/2      0/0
+  2 primary       200  backup   0        1          3/3      1/0
+  3 без резерва   503  —        —        —          3/3      0/0
+  4 оба           502  —        —        —          3/3      3/3
+  5 восст.        200  primary  0        0          1/0      —
+
+  Сравнение: акт 2 и акт 3 — отличается только disable_fallbacks
+  Акт  disable_fallbacks  HTTP  Кто ответил  primary  backup  Время
+  ---  -----------------  ----  -----------  -------  ------  -----
+  2    —                   200  backup             3       1  5,1 с
+  3    true                503  никто              3       0  5,2 с
+  Fallback купил 200 вместо 503 ценой ещё одного вызова — к другому deployment
+  (4 против 3).
+  Перед актом 3 ждали, пока шлюз забудет сбои акта 2: 15,9 с.
+
+  Заголовки gateway:
+    акт 1:
+      x-litellm-model-group: support-smart
+      x-litellm-model-api-base: http://mock-provider:8000/v1
+      x-litellm-attempted-retries: 2
+      x-litellm-max-retries: 2
+      x-litellm-attempted-fallbacks: 0
+    акт 2:
+      x-litellm-model-group: support-smart-backup
+      x-litellm-model-api-base: http://mock-provider:8000/backup/v1
+      x-litellm-attempted-retries: 0
+      x-litellm-max-retries: None
+      x-litellm-attempted-fallbacks: 1
+    акт 3:
+      x-litellm-model-group: None
+      x-litellm-model-api-base: None
+      x-litellm-attempted-retries: None
+      x-litellm-max-retries: None
+      x-litellm-attempted-fallbacks: None
+    восст.:
+      x-litellm-model-group: support-smart
+      x-litellm-model-api-base: http://mock-provider:8000/v1
+      x-litellm-attempted-retries: 0
+      x-litellm-max-retries: None
+      x-litellm-attempted-fallbacks: 0
+
+  Акт 4, ответ приложения: HTTP 502 upstream_error
+    от gateway: 503 internal_server_error
+    вызовов провайдера: 6 (граница 6)
+
+  Акт 5, вывод primary в cooldown: вызовов primary по запросам [3, 3, 1]
+  Восстановление после починки mock: запросов 11, 10635 мс до ответа primary
+
+Что открыть:
+  - Admin UI gateway: Logs — запросы с retry и fallback:
+    http://127.0.0.1:4100/ui
+  - Счётчики mock-провайдера: http://127.0.0.1:8180/control
+  - Логи приложения: ошибка upstream_error акта 4: make logs-app
+
+Ожидаемый результат:
+  [ ok ] акт 1: ответ 200 от primary после 2 повторов
+         (x-litellm-attempted-retries: 2), backup не вызывался
+  [ ok ] акт 2: ответ 200 от backup (support-smart-backup,
+         x-litellm-attempted-fallbacks: 1); primary получил 3 вызова, backup —
+         1
+  [ ok ] акт 3: тот же запрос, что в акте 2, с disable_fallbacks: true — шлюз
+         отвечает 503 (ответ провайдера, без fallback); primary получил 3
+         вызова, backup — 0; заголовка x-litellm-attempted-fallbacks нет;
+         запрос отличается от акта 2 только этим полем
+  [ ok ] акт 4: приложение отвечает 502 upstream_error; вызовов провайдера не
+         больше 6 (не больше 3 на каждый deployment)
+  [ ok ] акт 5: сбои выводят primary в cooldown — шлюз обрывает запрос раньше
+         3 попыток на primary и его обслуживает backup; пока primary в
+         cooldown, отвечает backup; после починки mock primary снова отвечает
+         200 без fallback — не позже чем через 25 с (cooldown 15 с)
+
+Итог: ПРОЙДЕН
+
+Как читать результат:
+  - Политика надёжности задана только в gateway (config/litellm.yaml,
+    router_settings): таймаут 5 с на вызов, 2 повтора на группу моделей,
+    fallback support-smart → support-smart-backup, cooldown 15 с. Приложение
+    само не повторяет (max_retries=0).
+  - Счётчики mock-провайдера — сколько запросов реально дошло до каждого
+    deployment; «сбоев» — сколько из них mock провалил намеренно. Счётчики
+    обнуляются перед каждым актом.
+  - Акты 2 и 3 — пара «яблоко к яблоку»: тот же ключ alpha-app, модель,
+    обращение и режим mock; отличается только поле disable_fallbacks. Fallback
+    покупает 200 вместо 503 ценой ещё одного вызова провайдера — другого
+    deployment.
+  - Gateway считает сбойные запросы к primary (allowed_fails 2), счёт живёт
+    cooldown 15 с после последнего сбоя; следующий сбой выводит primary в
+    cooldown — шлюз обрывает попытки на primary раньше 3 и больше его не
+    вызывает (акт 5), а если нет и резерва, ошибка клиенту —
+    all_deployments_in_cooldown. Поэтому перед актом 3 сценарий ждёт, пока
+    шлюз забудет сбои акта 2: иначе primary ушёл бы в cooldown на первой
+    попытке и сравнение было бы не с актом 2. Граница в 6 вызовов не
+    превышается ни в каком случае (инвариант 5).
+  - Пока primary в cooldown, запросы обслуживает backup — это видно по
+    заголовку x-litellm-model-api-base при восстановлении.
+
+Сброс стенда: make scenario S=D05 RESET=1 (полный сброс, как make reset)

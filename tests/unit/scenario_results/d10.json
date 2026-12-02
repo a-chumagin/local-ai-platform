@@ -1,0 +1,388 @@
+{
+  "full": {
+    "call": {
+      "status": 200,
+      "request_id_header": "2d74e168-c11e-41d3-a32b-7bac62789d7a",
+      "body": {
+        "request_id": "2d74e168-c11e-41d3-a32b-7bac62789d7a",
+        "category": "account",
+        "priority": "medium",
+        "summary": "Обновить профиль, удалить карту.",
+        "suggested_reply": "Здравствуйте! Мы отправили письмо для подтверждения нового адреса почты и удалили сохранённую карту из вашего профиля.",
+        "model": "support-smart",
+        "usage": {
+          "prompt_tokens": 288,
+          "completion_tokens": 59
+        },
+        "cost_usd": 0.11385
+      }
+    },
+    "trace_id": "edf0b17baa01587f4aa973fc299f7d6a",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/edf0b17baa01587f4aa973fc299f7d6a",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "found": [],
+        "shown": [],
+        "hidden": [],
+        "ids": {
+          "request_id": "2d74e168-c11e-41d3-a32b-7bac62789d7a",
+          "ticket_id": null,
+          "model": null,
+          "trace_content": "full"
+        }
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "found": [],
+        "shown": [],
+        "hidden": [],
+        "ids": {
+          "request_id": null,
+          "ticket_id": "T-16",
+          "model": null,
+          "trace_content": null
+        }
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "found": [
+          "card",
+          "email"
+        ],
+        "shown": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.input_messages.1.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "hidden": [],
+        "ids": {
+          "request_id": null,
+          "ticket_id": null,
+          "model": "support-fast",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "found": [
+          "card",
+          "email"
+        ],
+        "shown": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.input_messages.1.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "hidden": [],
+        "ids": {
+          "request_id": "2d74e168-c11e-41d3-a32b-7bac62789d7a",
+          "ticket_id": null,
+          "model": "support-fast",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "found": [
+          "card",
+          "email"
+        ],
+        "shown": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.input_messages.1.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "hidden": [],
+        "ids": {
+          "request_id": "2d74e168-c11e-41d3-a32b-7bac62789d7a",
+          "ticket_id": null,
+          "model": "support-fast",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "load_context",
+        "depth": 1,
+        "found": [],
+        "shown": [],
+        "hidden": [],
+        "ids": {
+          "request_id": null,
+          "ticket_id": "T-16",
+          "model": null,
+          "trace_content": null
+        }
+      },
+      {
+        "name": "respond",
+        "depth": 1,
+        "found": [],
+        "shown": [],
+        "hidden": [],
+        "ids": {
+          "request_id": null,
+          "ticket_id": "T-16",
+          "model": null,
+          "trace_content": null
+        }
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "found": [
+          "card",
+          "email"
+        ],
+        "shown": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.input_messages.1.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "hidden": [],
+        "ids": {
+          "request_id": null,
+          "ticket_id": null,
+          "model": "support-smart",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "found": [
+          "card",
+          "email"
+        ],
+        "shown": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.input_messages.1.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "hidden": [],
+        "ids": {
+          "request_id": "2d74e168-c11e-41d3-a32b-7bac62789d7a",
+          "ticket_id": null,
+          "model": "support-smart",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "found": [
+          "card",
+          "email"
+        ],
+        "shown": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.input_messages.1.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "hidden": [],
+        "ids": {
+          "request_id": "2d74e168-c11e-41d3-a32b-7bac62789d7a",
+          "ticket_id": null,
+          "model": "support-smart",
+          "trace_content": null
+        }
+      }
+    ]
+  },
+  "redacted": {
+    "call": {
+      "status": 200,
+      "request_id_header": "21d8fa22-1ce8-47fb-97fd-9f079e250200",
+      "body": {
+        "request_id": "21d8fa22-1ce8-47fb-97fd-9f079e250200",
+        "category": "account",
+        "priority": "medium",
+        "summary": "Обновить профиль, удалить карту.",
+        "suggested_reply": "Здравствуйте! Мы отправили письмо для подтверждения нового адреса почты и удалили сохранённую карту из вашего профиля.",
+        "model": "support-smart",
+        "usage": {
+          "prompt_tokens": 288,
+          "completion_tokens": 59
+        },
+        "cost_usd": 0.11385
+      }
+    },
+    "trace_id": "6eb79892cf10f6af51fc57ef9f7e5be8",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/6eb79892cf10f6af51fc57ef9f7e5be8",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "found": [],
+        "shown": [],
+        "hidden": [],
+        "ids": {
+          "request_id": "21d8fa22-1ce8-47fb-97fd-9f079e250200",
+          "ticket_id": null,
+          "model": null,
+          "trace_content": "redacted"
+        }
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "found": [],
+        "shown": [],
+        "hidden": [],
+        "ids": {
+          "request_id": null,
+          "ticket_id": "T-16",
+          "model": null,
+          "trace_content": null
+        }
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "found": [],
+        "shown": [],
+        "hidden": [
+          "input.value",
+          "output.value"
+        ],
+        "ids": {
+          "request_id": null,
+          "ticket_id": null,
+          "model": "support-fast",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "found": [],
+        "shown": [],
+        "hidden": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "ids": {
+          "request_id": "21d8fa22-1ce8-47fb-97fd-9f079e250200",
+          "ticket_id": null,
+          "model": "support-fast",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "found": [],
+        "shown": [],
+        "hidden": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "ids": {
+          "request_id": "21d8fa22-1ce8-47fb-97fd-9f079e250200",
+          "ticket_id": null,
+          "model": "support-fast",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "load_context",
+        "depth": 1,
+        "found": [],
+        "shown": [],
+        "hidden": [],
+        "ids": {
+          "request_id": null,
+          "ticket_id": "T-16",
+          "model": null,
+          "trace_content": null
+        }
+      },
+      {
+        "name": "respond",
+        "depth": 1,
+        "found": [],
+        "shown": [],
+        "hidden": [],
+        "ids": {
+          "request_id": null,
+          "ticket_id": "T-16",
+          "model": null,
+          "trace_content": null
+        }
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "found": [],
+        "shown": [],
+        "hidden": [
+          "input.value",
+          "output.value"
+        ],
+        "ids": {
+          "request_id": null,
+          "ticket_id": null,
+          "model": "support-smart",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "found": [],
+        "shown": [],
+        "hidden": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "ids": {
+          "request_id": "21d8fa22-1ce8-47fb-97fd-9f079e250200",
+          "ticket_id": null,
+          "model": "support-smart",
+          "trace_content": null
+        }
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "found": [],
+        "shown": [],
+        "hidden": [
+          "input.value",
+          "llm.input_messages.0.message.content",
+          "llm.output_messages.0.message.content",
+          "output.value"
+        ],
+        "ids": {
+          "request_id": "21d8fa22-1ce8-47fb-97fd-9f079e250200",
+          "ticket_id": null,
+          "model": "support-smart",
+          "trace_content": null
+        }
+      }
+    ]
+  }
+}

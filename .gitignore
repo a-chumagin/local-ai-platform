@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/worktrees/
+.claude/settings.local.json
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Active release of the app (spec.md §7.3), local state written by make release/reset.
+.app-release
+
+# Original of config/app-workflows.yaml while D15 act 3 holds it broken (Sab-3);
+# restored and deleted by the scenario, or by its reset() after an interrupted run.
+.app-workflows.kept.yaml
+.app-workflows.kept.yaml.tmp

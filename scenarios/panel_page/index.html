@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо-стенд LLM</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Демо-стенд: эксплуатация LLM-сервиса</h1>
+    <span class="badge">Учебный стенд · Синтетические данные</span>
+    <span class="badge mock" id="mockBadge" hidden></span>
+    <span class="spacer"></span>
+    <span class="foot">← → шаги · пробел — пауза</span>
+  </div>
+
+  <div class="scen" id="scen"></div>
+
+  <div class="main">
+    <!-- The application, as the support employee sees it -->
+    <section class="panel app-panel" aria-label="Приложение">
+      <div class="app-head"><span class="title">Помощник поддержки</span><span class="badge">приложение</span></div>
+      <h3>Обращение клиента</h3>
+      <select id="ticket" aria-label="Пример обращения"></select>
+      <textarea id="text" readonly aria-label="Текст обращения"></textarea>
+      <button class="send" id="send" disabled>Выберите сценарий</button>
+      <div class="progress" id="progress" hidden><span class="spin" aria-hidden="true"></span><span id="progressText"></span></div>
+
+      <h3 class="result-head">Результат обработки</h3>
+      <div id="result"><div class="empty">Нажмите «Обработать обращение»</div></div>
+
+      <details id="tech">
+        <summary>Технические детали: время, токены, трассировка</summary>
+        <dl class="kv" id="techkv"><dt>—</dt><dd>появятся после ответа</dd></dl>
+      </details>
+      <details>
+        <summary>Настройки демо</summary>
+        <dl class="kv" id="settings"><dt>—</dt><dd>выберите сценарий</dd></dl>
+      </details>
+      <p class="foot">Каждый шаг карты построен из результата настоящего прогона: ответа приложения, заголовков шлюза, счётчиков mock-провайдера, расходов, трасс Phoenix и алертов. Итог сценария — та же проверка, что у <code>make scenario</code>.</p>
+    </section>
+
+    <!-- The map of the stand -->
+    <section class="panel map-panel" aria-label="Карта стенда">
+      <div class="map-head">
+        <h3 id="mapTitle">Карта стенда</h3>
+        <span class="spacer"></span>
+        <div class="acts" id="acts"></div>
+      </div>
+      <div class="question" id="question" hidden><span class="q">Вопрос залу</span><span id="qtext"></span></div>
+
+      <div class="svgbox">
+        <svg id="map" viewBox="0 0 970 446" role="img" aria-label="Схема пути запроса через стенд">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker>
+            <marker id="arr-lit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+            <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker>
+            <marker id="arr-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker>
+          </defs>
+          <rect class="lane" x="8" y="8" width="954" height="300" rx="12"/>
+          <text class="lane-label" x="24" y="28">01 / Путь запроса</text>
+          <rect class="lane" x="8" y="318" width="954" height="120" rx="12"/>
+          <text class="lane-label" x="24" y="338">02 / Учёт, трассы, алерты</text>
+          <g id="edges"></g>
+          <g id="nodes"></g>
+          <g id="labels"></g>
+          <g id="s2tags"></g>
+          <g id="badges"></g>
+          <g id="direct" hidden>
+            <rect class="direct-tag" x="496" y="88" width="200" height="24" rx="12"/>
+            <text class="direct-text" x="596" y="104" text-anchor="middle">запрос напрямую в шлюз</text>
+          </g>
+          <circle id="packet" class="packet" r="7" cx="-20" cy="-20" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <div class="legend-row">
+        <div class="legend">
+          <span><i style="border-color:var(--accent)"></i>запрос идёт</span>
+          <span><i style="border-color:var(--ok)"></i>успешный ответ</span>
+          <span><i style="border-color:var(--err);border-top-style:dashed"></i>сбой</span>
+          <span><i style="border-color:var(--line-strong);border-top-style:dashed"></i>выключено</span>
+          <span>клик по узлу — открыть интерфейс</span>
+        </div>
+        <span class="spacer"></span>
+        <div class="uis" id="uis"></div>
+      </div>
+
+      <div class="stepper">
+        <button id="prev" aria-label="Предыдущий шаг" disabled>←</button>
+        <button id="play" disabled>▶ Дальше сам</button>
+        <button id="next" aria-label="Следующий шаг" disabled>→</button>
+        <span class="stepno" id="stepno"></span>
+        <span class="caption" id="caption">Выберите сценарий в панели сверху</span>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="compare" id="compare" hidden></div>
+      <div class="verdict" id="verdict" hidden></div>
+    </section>
+  </div>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>

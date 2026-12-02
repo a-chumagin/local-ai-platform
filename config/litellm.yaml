@@ -1,0 +1,128 @@
+# Gateway configuration (spec.md §6, §10). Models, prices, routing,
+# retries and limits live only in this file and in gateway state created by
+# the admin API (spec.md §2, layer boundaries). Retries, timeouts, fallback
+# and cooldown: router_settings below (spec.md §6.4, plan.md step 7).
+#
+# Every model is served by the mock provider (spec.md §3). The upstream
+# model name is the logical name, since the mock answers 404 for an unknown
+# model. Prices are invented test USD per token (spec.md §6.1, S6).
+model_list:
+  - model_name: support-fast
+    litellm_params:
+      model: openai/support-fast
+      api_base: http://mock-provider:8000/v1
+      api_key: os.environ/MOCK_PROVIDER_KEY
+    model_info:
+      input_cost_per_token: 0.00005
+      output_cost_per_token: 0.00015
+
+  - model_name: support-smart
+    litellm_params:
+      model: openai/support-smart
+      api_base: http://mock-provider:8000/v1
+      api_key: os.environ/MOCK_PROVIDER_KEY
+    model_info:
+      input_cost_per_token: 0.0003
+      output_cost_per_token: 0.0015
+
+  # Backup deployment of support-smart: same mock container, second path
+  # prefix (S4). Reached only as the fallback of support-smart (router_settings).
+  - model_name: support-smart-backup
+    litellm_params:
+      model: openai/support-smart
+      api_base: http://mock-provider:8000/backup/v1
+      api_key: os.environ/MOCK_PROVIDER_KEY
+    model_info:
+      input_cost_per_token: 0.0003
+      output_cost_per_token: 0.0015
+
+  - model_name: support-premium
+    litellm_params:
+      model: openai/support-premium
+      api_base: http://mock-provider:8000/v1
+      api_key: os.environ/MOCK_PROVIDER_KEY
+    model_info:
+      input_cost_per_token: 0.0015
+      output_cost_per_token: 0.0075
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  # S12 (e): model credentials are never stored in the gateway database.
+  store_model_in_db: false
+  # Owner, 2026-11-16: Admin UI -> Logs shows request and response text, so
+  # session 1 can show what the gateway keeps (data boundary, D10). All
+  # prompts on the stand are synthetic; `make reset` empties the spend logs.
+  store_prompts_in_spend_logs: true
+  # spec.md §10, S7: spend is written to the database every second.
+  proxy_batch_write_at: 1
+  # spec.md §6.4 fallback. LiteLLM 1.108.5 attempts a router fallback only
+  # if the caller's key may call the target group directly; the demo keys
+  # (spec.md §5) do not list support-smart-backup, so the check is turned
+  # off. It covers only router_settings.fallbacks (one entry, the same model
+  # on the backup deployment); fallbacks sent by a client stay checked.
+  enforce_fallback_model_access: false
+  # spec.md S13, V11: the budget reset job runs every 5-10 s instead of the
+  # default ~10 min, so a key with `budget_duration: 1m` (D08) is working
+  # again within about a minute after its period ends.
+  proxy_budget_rescheduler_min_time: 5
+  proxy_budget_rescheduler_max_time: 10
+  # spec.md §6.5: Slack-style alerts to the local alert receiver
+  # (SLACK_WEBHOOK_URL in compose.yaml). budget: a key or team crossed its
+  # budget; slow: a request over 3 s; errors: failed upstream calls.
+  alerting: ["slack"]
+  alerting_threshold: 3
+  alert_types: ["budget_alerts", "llm_too_slow", "llm_exceptions", "outage_alerts"]
+  alerting_args:
+    # A budget alert is sent once per key and event within this many seconds
+    # (default 24 h); low, so a scenario that runs again is alerted again.
+    budget_alert_ttl: 60
+
+litellm_settings:
+  # Invariant 4: no outbound calls for telemetry.
+  telemetry: false
+  # spec.md §5: a budget refusal is 429 budget_exceeded.
+  budget_exceeded_status_code: 429
+  # spec.md §10 tracing wiring, V6: the gateway exports its spans to Phoenix
+  # (endpoint and project in compose.yaml). The callback honours an incoming
+  # W3C traceparent, so its spans join the application's trace.
+  callbacks: ["arize_phoenix"]
+  # spec.md S9, §13 V9: the gateway's in-memory response cache for the cache
+  # act of D09. `default_off`: a request is served from or stored in the cache
+  # only if it asks with `cache: {"use-cache": true}`; the app never does, so
+  # every other call reaches the provider as before. A hit costs 0 and does
+  # not reach the mock. In memory only (S2): a gateway restart empties it.
+  cache: true
+  cache_params:
+    type: local
+    mode: default_off
+
+# spec.md §6.4: the reliability policy of the stand, the only place it lives
+# (S8: the app's client does not retry). Upper bound of upstream calls for
+# one client request (invariant 5): (1 + 2) on support-smart + (1 + 2) on
+# support-smart-backup = 6; every other model at most 1 + 2 = 3.
+router_settings:
+  # 5 s per upstream call.
+  timeout: 5
+  # Retries per model group; the policy names the retried failures
+  # explicitly and grants nothing to the rest (a refusal is not retried).
+  num_retries: 2
+  retry_policy:
+    RateLimitErrorRetries: 2
+    TimeoutErrorRetries: 2
+    InternalServerErrorRetries: 2
+    ServiceUnavailableErrorRetries: 2
+    BadRequestErrorRetries: 0
+    AuthenticationErrorRetries: 0
+    ContentPolicyViolationErrorRetries: 0
+    NotFoundErrorRetries: 0
+    DefaultRetries: 0
+  # At least 1 s between tries.
+  retry_after: 1
+  # One level: support-smart -> backup; the backup has no fallback.
+  fallbacks:
+    - support-smart: ["support-smart-backup"]
+  max_fallbacks: 1
+  # A deployment that failed twice is skipped for 15 s.
+  allowed_fails: 2
+  cooldown_time: 15

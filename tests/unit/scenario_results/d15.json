@@ -1,0 +1,714 @@
+{
+  "ok": {
+    "sent": {
+      "path": "/analyze/workflow",
+      "body": {
+        "ticket_id": "T-01",
+        "text": "Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+        "client": "alpha",
+        "mode": "optimized"
+      }
+    },
+    "request_id": "d15-ok-16893c127269",
+    "call": {
+      "status": 200,
+      "request_id_header": "d15-ok-16893c127269",
+      "body": {
+        "request_id": "d15-ok-16893c127269",
+        "category": "booking",
+        "priority": "high",
+        "summary": "Перенос даты вылета по BK-1042.",
+        "suggested_reply": "Здравствуйте! Мы проверим возможность переноса вылета по бронированию BK-1042 на 16 декабря и в течение часа сообщим условия и стоимость обмена.",
+        "model": "support-smart",
+        "usage": {
+          "prompt_tokens": 302,
+          "completion_tokens": 65
+        },
+        "cost_usd": 0.1258,
+        "gateway": {
+          "model_group": "support-smart",
+          "attempted_retries": "0",
+          "attempted_fallbacks": "0"
+        },
+        "release": "optimized"
+      }
+    },
+    "mock": {
+      "primary": {
+        "requests": 2,
+        "injected": 0
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    },
+    "trace_id": "7dee0b349bd5292a9e866b08243b54c2",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/7dee0b349bd5292a9e866b08243b54c2",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "status": "UNSET",
+        "message": null,
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 78.7
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "status": "UNSET",
+        "message": null,
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 56.6
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "status": "UNSET",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 56.4
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "status": "OK",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 22.2
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "status": "OK",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 12.3
+      },
+      {
+        "name": "load_context",
+        "depth": 1,
+        "status": "UNSET",
+        "message": null,
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 0.0
+      },
+      {
+        "name": "respond",
+        "depth": 1,
+        "status": "UNSET",
+        "message": null,
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 17.5
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "status": "UNSET",
+        "message": null,
+        "model": "support-smart",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 17.4
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "status": "OK",
+        "message": null,
+        "model": "support-smart",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 7.4
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "status": "OK",
+        "message": null,
+        "model": "support-smart",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 6.2
+      }
+    ]
+  },
+  "dependency": {
+    "sent": {
+      "path": "/analyze/workflow",
+      "body": {
+        "ticket_id": "T-01",
+        "text": "Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+        "client": "alpha",
+        "mode": "optimized"
+      }
+    },
+    "request_id": "d15-dependency-e4ac3297063b",
+    "call": {
+      "status": 502,
+      "request_id_header": "d15-dependency-e4ac3297063b",
+      "body": {
+        "error": {
+          "type": "upstream_error",
+          "upstream_status": 503,
+          "upstream_type": "internal_server_error",
+          "request_id": "d15-dependency-e4ac3297063b"
+        }
+      }
+    },
+    "mode": {
+      "mode": "error",
+      "status": 503,
+      "model": "support-fast"
+    },
+    "mock": {
+      "primary": {
+        "requests": 3,
+        "injected": 3
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    },
+    "trace_id": "68c22d6fcebec96d7b8b2aa6b68f016f",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/68c22d6fcebec96d7b8b2aa6b68f016f",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "status": "ERROR",
+        "message": "HTTP 502",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 4841.0
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "status": "ERROR",
+        "message": "upstream_error internal_server_error",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 4837.7
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "status": "ERROR",
+        "message": "upstream_error internal_server_error",
+        "model": "support-fast",
+        "upstream_status": 503,
+        "upstream_type": "internal_server_error",
+        "error_type": null,
+        "duration_ms": 4837.7
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "status": "ERROR",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": "ServiceUnavailableError",
+        "duration_ms": 9.3
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "status": "ERROR",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": "ServiceUnavailableError",
+        "duration_ms": 7.2
+      }
+    ]
+  },
+  "app_failure": {
+    "sent": {
+      "path": "/analyze/workflow",
+      "body": {
+        "ticket_id": "T-01",
+        "text": "Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+        "client": "alpha",
+        "mode": "optimized"
+      }
+    },
+    "request_id": "d15-app_failure-1f591eb0bc2f",
+    "call": {
+      "status": 500,
+      "request_id_header": "d15-app_failure-1f591eb0bc2f",
+      "body": {
+        "error": {
+          "type": "workflow_config_error",
+          "request_id": "d15-app_failure-1f591eb0bc2f"
+        }
+      }
+    },
+    "restored": true,
+    "mock": {
+      "primary": {
+        "requests": 0,
+        "injected": 0
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    },
+    "trace_id": "923401931958d714762e625836a56707",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/923401931958d714762e625836a56707",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "status": "ERROR",
+        "message": "HTTP 500",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 1.7
+      }
+    ]
+  },
+  "gateway_down": {
+    "mode": {
+      "mode": "latency",
+      "latency_ms": 4000,
+      "model": "support-fast"
+    },
+    "sent": {
+      "path": "/analyze/workflow",
+      "body": {
+        "ticket_id": "T-01",
+        "text": "Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+        "client": "alpha",
+        "mode": "optimized"
+      }
+    },
+    "request_id": "d15-gateway_down-64ecd84164a6",
+    "call": {
+      "status": 502,
+      "request_id_header": "d15-gateway_down-64ecd84164a6",
+      "body": {
+        "error": {
+          "type": "upstream_error",
+          "upstream_status": null,
+          "upstream_type": "connection_error",
+          "request_id": "d15-gateway_down-64ecd84164a6"
+        }
+      }
+    },
+    "killed": true,
+    "kill_missed": false,
+    "mock": {
+      "primary": {
+        "requests": 1,
+        "injected": 1
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    },
+    "timing": {
+      "arrived_ms": 26.1,
+      "kill_ms": 26.1,
+      "answered_ms": 121.8,
+      "in_window": true
+    },
+    "gateway": {
+      "ready_s": 8.9,
+      "restarted": true,
+      "ready": true
+    },
+    "mock_after": {
+      "mode": "ok",
+      "latency_ms": null,
+      "model": null
+    },
+    "gateway_log": {
+      "records": 0,
+      "statuses": [],
+      "waited_s": 10.3
+    },
+    "trace_id": "e3fea6be644eaab87659561469a41afa",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/e3fea6be644eaab87659561469a41afa",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "status": "ERROR",
+        "message": "HTTP 502",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 118.8
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "status": "ERROR",
+        "message": "upstream_error connection_error",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 116.4
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "status": "ERROR",
+        "message": "upstream_error connection_error",
+        "model": "support-fast",
+        "upstream_status": 0,
+        "upstream_type": "connection_error",
+        "error_type": null,
+        "duration_ms": 116.3
+      }
+    ]
+  },
+  "gateway_gone": {
+    "killed": true,
+    "down": true,
+    "sent": {
+      "path": "/analyze/workflow",
+      "body": {
+        "ticket_id": "T-01",
+        "text": "Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+        "client": "alpha",
+        "mode": "optimized"
+      }
+    },
+    "request_id": "d15-gateway_gone-ecca3248edcf",
+    "call": {
+      "status": 502,
+      "request_id_header": "d15-gateway_gone-ecca3248edcf",
+      "body": {
+        "error": {
+          "type": "upstream_error",
+          "upstream_status": null,
+          "upstream_type": "connection_error",
+          "request_id": "d15-gateway_gone-ecca3248edcf"
+        }
+      }
+    },
+    "timing": {
+      "answered_ms": 25.5
+    },
+    "mock": {
+      "primary": {
+        "requests": 0,
+        "injected": 0
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    },
+    "gateway": {
+      "ready_s": 8.3,
+      "restarted": true,
+      "ready": true
+    },
+    "trace_id": "fe34e387a58a195acb67c1ea2e4c395b",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/fe34e387a58a195acb67c1ea2e4c395b",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "status": "ERROR",
+        "message": "HTTP 502",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 14.2
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "status": "ERROR",
+        "message": "upstream_error connection_error",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 8.4
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "status": "ERROR",
+        "message": "upstream_error connection_error",
+        "model": "support-fast",
+        "upstream_status": 0,
+        "upstream_type": "connection_error",
+        "error_type": null,
+        "duration_ms": 8.2
+      }
+    ]
+  },
+  "garbage": {
+    "mode": {
+      "mode": "malformed",
+      "model": "support-fast"
+    },
+    "sent": {
+      "path": "/analyze/workflow",
+      "body": {
+        "ticket_id": "T-01",
+        "text": "Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+        "client": "alpha",
+        "mode": "optimized"
+      }
+    },
+    "request_id": "d15-garbage-76036e79a9b7",
+    "call": {
+      "status": 502,
+      "request_id_header": "d15-garbage-76036e79a9b7",
+      "body": {
+        "error": {
+          "type": "upstream_error",
+          "upstream_status": 200,
+          "upstream_type": "bad_output",
+          "request_id": "d15-garbage-76036e79a9b7"
+        }
+      }
+    },
+    "mock": {
+      "primary": {
+        "requests": 1,
+        "injected": 1
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    },
+    "trace_id": "124992d1c54e104d412477c75ee0a770",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/124992d1c54e104d412477c75ee0a770",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "status": "ERROR",
+        "message": "HTTP 502",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 217.4
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "status": "ERROR",
+        "message": "upstream_error bad_output",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 214.9
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "status": "UNSET",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 214.8
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "status": "OK",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 32.8
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "status": "OK",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 27.4
+      }
+    ]
+  },
+  "limit": {
+    "set": {
+      "rpm_limit": 0,
+      "status": 200
+    },
+    "key_lowered": {
+      "rows": 1,
+      "rpm_limit": 0,
+      "same_key": true
+    },
+    "sent": {
+      "path": "/analyze/workflow",
+      "body": {
+        "ticket_id": "T-01",
+        "text": "Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+        "client": "alpha",
+        "mode": "optimized"
+      }
+    },
+    "request_id": "d15-limit-38b6d67e2e47",
+    "call": {
+      "status": 502,
+      "request_id_header": "d15-limit-38b6d67e2e47",
+      "body": {
+        "error": {
+          "type": "upstream_error",
+          "upstream_status": 429,
+          "upstream_type": "throttling_error",
+          "request_id": "d15-limit-38b6d67e2e47"
+        }
+      }
+    },
+    "mock": {
+      "primary": {
+        "requests": 0,
+        "injected": 0
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    },
+    "key_after": {
+      "rows": 1,
+      "rpm_limit": 60,
+      "same_key": true,
+      "status": 200
+    },
+    "trace_id": "106ca873cfb7c9a5327804d95fca2026",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/106ca873cfb7c9a5327804d95fca2026",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "status": "ERROR",
+        "message": "HTTP 502",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 26.1
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "status": "ERROR",
+        "message": "upstream_error throttling_error",
+        "model": null,
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": null,
+        "duration_ms": 23.6
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "status": "ERROR",
+        "message": "upstream_error throttling_error",
+        "model": "support-fast",
+        "upstream_status": 429,
+        "upstream_type": "throttling_error",
+        "error_type": null,
+        "duration_ms": 23.5
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "status": "ERROR",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": "ProxyRateLimitError",
+        "duration_ms": 1.9
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "status": "ERROR",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": "ProxyRateLimitError",
+        "duration_ms": 1.9
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "status": "ERROR",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": "ProxyRateLimitError",
+        "duration_ms": 1.9
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "status": "ERROR",
+        "message": null,
+        "model": "support-fast",
+        "upstream_status": null,
+        "upstream_type": null,
+        "error_type": "ProxyRateLimitError",
+        "duration_ms": 1.9
+      }
+    ]
+  }
+}

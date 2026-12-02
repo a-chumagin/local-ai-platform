@@ -1,0 +1,38 @@
+{
+  "gateway": {
+    "no_key": {
+      "status": 401,
+      "error_type": "auth_error"
+    },
+    "unknown_key": {
+      "status": 401,
+      "error_type": "token_not_found_in_db"
+    },
+    "foreign_model": {
+      "status": 403,
+      "error_type": "key_model_access_denied"
+    }
+  },
+  "app": {
+    "status": 502,
+    "request_id_header": "12cfe1f5-b119-4c1e-b529-733f6a7f059a",
+    "body": {
+      "error": {
+        "type": "upstream_error",
+        "upstream_status": 403,
+        "upstream_type": "key_model_access_denied",
+        "request_id": "12cfe1f5-b119-4c1e-b529-733f6a7f059a"
+      }
+    }
+  },
+  "mock_requests": [
+    {
+      "primary": 0,
+      "backup": 0
+    },
+    {
+      "primary": 0,
+      "backup": 0
+    }
+  ]
+}

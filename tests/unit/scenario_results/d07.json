@@ -1,0 +1,424 @@
+{
+  "premium": {
+    "client": "beta",
+    "alias": "beta-app",
+    "team_id": "team-beta",
+    "model": "support-premium",
+    "max_budget": 50.0,
+    "spend_before": 0.1689,
+    "team_spend_before": 0.1689,
+    "calls": [
+      {
+        "ticket_id": "T-01",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 125,
+          "completion_tokens": 57
+        },
+        "cost_usd": 0.615,
+        "error": null
+      },
+      {
+        "ticket_id": "T-02",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 112,
+          "completion_tokens": 52
+        },
+        "cost_usd": 0.558,
+        "error": null
+      },
+      {
+        "ticket_id": "T-03",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 105,
+          "completion_tokens": 52
+        },
+        "cost_usd": 0.5475,
+        "error": null
+      },
+      {
+        "ticket_id": "T-04",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 107,
+          "completion_tokens": 56
+        },
+        "cost_usd": 0.5805,
+        "error": null
+      },
+      {
+        "ticket_id": "T-05",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 104,
+          "completion_tokens": 40
+        },
+        "cost_usd": 0.45599999999999996,
+        "error": null
+      },
+      {
+        "ticket_id": "T-06",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 110,
+          "completion_tokens": 51
+        },
+        "cost_usd": 0.5475,
+        "error": null
+      },
+      {
+        "ticket_id": "T-07",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 102,
+          "completion_tokens": 44
+        },
+        "cost_usd": 0.483,
+        "error": null
+      },
+      {
+        "ticket_id": "T-08",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 107,
+          "completion_tokens": 50
+        },
+        "cost_usd": 0.5355,
+        "error": null
+      },
+      {
+        "ticket_id": "T-09",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 55
+        },
+        "cost_usd": 0.585,
+        "error": null
+      },
+      {
+        "ticket_id": "T-10",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 101,
+          "completion_tokens": 41
+        },
+        "cost_usd": 0.45899999999999996,
+        "error": null
+      },
+      {
+        "ticket_id": "T-11",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 111,
+          "completion_tokens": 54
+        },
+        "cost_usd": 0.5715,
+        "error": null
+      },
+      {
+        "ticket_id": "T-12",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 106,
+          "completion_tokens": 50
+        },
+        "cost_usd": 0.534,
+        "error": null
+      },
+      {
+        "ticket_id": "T-13",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 109,
+          "completion_tokens": 48
+        },
+        "cost_usd": 0.5235,
+        "error": null
+      },
+      {
+        "ticket_id": "T-14",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 54
+        },
+        "cost_usd": 0.579,
+        "error": null
+      },
+      {
+        "ticket_id": "T-15",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 105,
+          "completion_tokens": 43
+        },
+        "cost_usd": 0.48,
+        "error": null
+      },
+      {
+        "ticket_id": "T-16",
+        "status": 200,
+        "model": "support-premium",
+        "model_group": "support-premium",
+        "usage": {
+          "prompt_tokens": 120,
+          "completion_tokens": 47
+        },
+        "cost_usd": 0.5325,
+        "error": null
+      }
+    ],
+    "spend_after": 8.756400000000001,
+    "team_spend_after": 8.756400000000001,
+    "logs": {
+      "count": 16,
+      "prompt_tokens": 1755,
+      "completion_tokens": 794,
+      "spend": 8.5875
+    }
+  },
+  "fast": {
+    "client": "beta",
+    "alias": "beta-app",
+    "team_id": "team-beta",
+    "model": "support-fast",
+    "max_budget": 50.0,
+    "spend_before": 8.756400000000001,
+    "team_spend_before": 8.756400000000001,
+    "calls": [
+      {
+        "ticket_id": "T-01",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 125,
+          "completion_tokens": 23
+        },
+        "cost_usd": 0.0097,
+        "error": null
+      },
+      {
+        "ticket_id": "T-02",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 112,
+          "completion_tokens": 22
+        },
+        "cost_usd": 0.0089,
+        "error": null
+      },
+      {
+        "ticket_id": "T-03",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 105,
+          "completion_tokens": 21
+        },
+        "cost_usd": 0.0084,
+        "error": null
+      },
+      {
+        "ticket_id": "T-04",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 107,
+          "completion_tokens": 21
+        },
+        "cost_usd": 0.0085,
+        "error": null
+      },
+      {
+        "ticket_id": "T-05",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 104,
+          "completion_tokens": 21
+        },
+        "cost_usd": 0.00835,
+        "error": null
+      },
+      {
+        "ticket_id": "T-06",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 110,
+          "completion_tokens": 21
+        },
+        "cost_usd": 0.00865,
+        "error": null
+      },
+      {
+        "ticket_id": "T-07",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 102,
+          "completion_tokens": 20
+        },
+        "cost_usd": 0.0081,
+        "error": null
+      },
+      {
+        "ticket_id": "T-08",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 107,
+          "completion_tokens": 23
+        },
+        "cost_usd": 0.0088,
+        "error": null
+      },
+      {
+        "ticket_id": "T-09",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 115,
+          "completion_tokens": 21
+        },
+        "cost_usd": 0.0089,
+        "error": null
+      },
+      {
+        "ticket_id": "T-10",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 101,
+          "completion_tokens": 20
+        },
+        "cost_usd": 0.00805,
+        "error": null
+      },
+      {
+        "ticket_id": "T-11",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 111,
+          "completion_tokens": 20
+        },
+        "cost_usd": 0.00855,
+        "error": null
+      },
+      {
+        "ticket_id": "T-12",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 106,
+          "completion_tokens": 21
+        },
+        "cost_usd": 0.00845,
+        "error": null
+      },
+      {
+        "ticket_id": "T-13",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 109,
+          "completion_tokens": 24
+        },
+        "cost_usd": 0.009049999999999999,
+        "error": null
+      },
+      {
+        "ticket_id": "T-14",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 116,
+          "completion_tokens": 20
+        },
+        "cost_usd": 0.0088,
+        "error": null
+      },
+      {
+        "ticket_id": "T-15",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 105,
+          "completion_tokens": 24
+        },
+        "cost_usd": 0.00885,
+        "error": null
+      },
+      {
+        "ticket_id": "T-16",
+        "status": 200,
+        "model": "support-fast",
+        "model_group": "support-fast",
+        "usage": {
+          "prompt_tokens": 120,
+          "completion_tokens": 23
+        },
+        "cost_usd": 0.00945,
+        "error": null
+      }
+    ],
+    "spend_after": 8.895900000000001,
+    "team_spend_after": 8.895900000000001,
+    "logs": {
+      "count": 16,
+      "prompt_tokens": 1755,
+      "completion_tokens": 345,
+      "spend": 0.1395
+    }
+  }
+}

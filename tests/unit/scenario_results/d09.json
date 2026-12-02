@@ -1,0 +1,944 @@
+{
+  "modes": [
+    {
+      "mode": "baseline",
+      "client": "cost-baseline",
+      "alias": "cost-baseline",
+      "team_id": "team-beta",
+      "max_budget": 100.0,
+      "spend_before": 0.0,
+      "calls": [
+        {
+          "ticket_id": "T-01",
+          "status": 200,
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 485,
+            "completion_tokens": 154
+          },
+          "cost_usd": 1.8825,
+          "error": null,
+          "duration_ms": 273.5
+        },
+        {
+          "ticket_id": "T-02",
+          "status": 200,
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 454,
+            "completion_tokens": 138
+          },
+          "cost_usd": 1.716,
+          "error": null,
+          "duration_ms": 92.6
+        },
+        {
+          "ticket_id": "T-03",
+          "status": 200,
+          "model": "support-premium",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 440,
+            "completion_tokens": 147
+          },
+          "cost_usd": 1.7625000000000002,
+          "error": null,
+          "duration_ms": 71.4
+        },
+        {
+          "ticket_id": "T-04",
+          "status": 200,
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 447,
+            "completion_tokens": 145
+          },
+          "cost_usd": 1.758,
+          "error": null,
+          "duration_ms": 59.0
+        },
+        {
+          "ticket_id": "T-05",
+          "status": 200,
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 442,
+            "completion_tokens": 122
+          },
+          "cost_usd": 1.5779999999999998,
+          "error": null,
+          "duration_ms": 49.4
+        },
+        {
+          "ticket_id": "T-06",
+          "status": 200,
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 452,
+            "completion_tokens": 148
+          },
+          "cost_usd": 1.7879999999999998,
+          "error": null,
+          "duration_ms": 51.7
+        },
+        {
+          "ticket_id": "T-07",
+          "status": 200,
+          "model": "support-premium",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 435,
+            "completion_tokens": 125
+          },
+          "cost_usd": 1.5899999999999999,
+          "error": null,
+          "duration_ms": 52.6
+        },
+        {
+          "ticket_id": "T-08",
+          "status": 200,
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 449,
+            "completion_tokens": 139
+          },
+          "cost_usd": 1.7159999999999997,
+          "error": null,
+          "duration_ms": 62.5
+        },
+        {
+          "ticket_id": "T-09",
+          "status": 200,
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 461,
+            "completion_tokens": 139
+          },
+          "cost_usd": 1.734,
+          "error": null,
+          "duration_ms": 76.0
+        },
+        {
+          "ticket_id": "T-10",
+          "status": 200,
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 432,
+            "completion_tokens": 118
+          },
+          "cost_usd": 1.533,
+          "error": null,
+          "duration_ms": 430.3
+        },
+        {
+          "ticket_id": "T-11",
+          "status": 200,
+          "model": "support-premium",
+          "category": "account",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 451,
+            "completion_tokens": 141
+          },
+          "cost_usd": 1.734,
+          "error": null,
+          "duration_ms": 73.9
+        },
+        {
+          "ticket_id": "T-12",
+          "status": 200,
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 445,
+            "completion_tokens": 126
+          },
+          "cost_usd": 1.6125,
+          "error": null,
+          "duration_ms": 83.9
+        },
+        {
+          "ticket_id": "T-13",
+          "status": 200,
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 447,
+            "completion_tokens": 130
+          },
+          "cost_usd": 1.6454999999999997,
+          "error": null,
+          "duration_ms": 57.4
+        },
+        {
+          "ticket_id": "T-14",
+          "status": 200,
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 463,
+            "completion_tokens": 156
+          },
+          "cost_usd": 1.8644999999999998,
+          "error": null,
+          "duration_ms": 64.5
+        },
+        {
+          "ticket_id": "T-15",
+          "status": 200,
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 443,
+            "completion_tokens": 125
+          },
+          "cost_usd": 1.6019999999999999,
+          "error": null,
+          "duration_ms": 54.7
+        },
+        {
+          "ticket_id": "T-16",
+          "status": 200,
+          "model": "support-premium",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 475,
+            "completion_tokens": 128
+          },
+          "cost_usd": 1.6724999999999999,
+          "error": null,
+          "duration_ms": 53.2
+        }
+      ],
+      "spend_after": 27.189
+    },
+    {
+      "mode": "optimized",
+      "client": "cost-optimized",
+      "alias": "cost-optimized",
+      "team_id": "team-alpha",
+      "max_budget": 100.0,
+      "spend_before": 0.0,
+      "calls": [
+        {
+          "ticket_id": "T-01",
+          "status": 200,
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 302,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.1258,
+          "error": null,
+          "duration_ms": 87.1
+        },
+        {
+          "ticket_id": "T-02",
+          "status": 200,
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.1214,
+          "error": null,
+          "duration_ms": 52.6
+        },
+        {
+          "ticket_id": "T-03",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.1203,
+          "error": null,
+          "duration_ms": 57.5
+        },
+        {
+          "ticket_id": "T-04",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 260,
+            "completion_tokens": 68
+          },
+          "cost_usd": 0.12490000000000001,
+          "error": null,
+          "duration_ms": 52.9
+        },
+        {
+          "ticket_id": "T-05",
+          "status": 200,
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 260,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.11365,
+          "error": null,
+          "duration_ms": 61.8
+        },
+        {
+          "ticket_id": "T-06",
+          "status": 200,
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 63
+          },
+          "cost_usd": 0.12025000000000001,
+          "error": null,
+          "duration_ms": 112.2
+        },
+        {
+          "ticket_id": "T-07",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 58
+          },
+          "cost_usd": 0.10799999999999998,
+          "error": null,
+          "duration_ms": 101.9
+        },
+        {
+          "ticket_id": "T-08",
+          "status": 200,
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 69
+          },
+          "cost_usd": 0.1252,
+          "error": null,
+          "duration_ms": 79.8
+        },
+        {
+          "ticket_id": "T-09",
+          "status": 200,
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 62
+          },
+          "cost_usd": 0.1193,
+          "error": null,
+          "duration_ms": 83.6
+        },
+        {
+          "ticket_id": "T-10",
+          "status": 200,
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 250,
+            "completion_tokens": 58
+          },
+          "cost_usd": 0.10975,
+          "error": null,
+          "duration_ms": 70.5
+        },
+        {
+          "ticket_id": "T-11",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 269,
+            "completion_tokens": 59
+          },
+          "cost_usd": 0.11445,
+          "error": null,
+          "duration_ms": 273.1
+        },
+        {
+          "ticket_id": "T-12",
+          "status": 200,
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.11375,
+          "error": null,
+          "duration_ms": 255.2
+        },
+        {
+          "ticket_id": "T-13",
+          "status": 200,
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 268,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.11074999999999999,
+          "error": null,
+          "duration_ms": 149.0
+        },
+        {
+          "ticket_id": "T-14",
+          "status": 200,
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 285,
+            "completion_tokens": 68
+          },
+          "cost_usd": 0.1315,
+          "error": null,
+          "duration_ms": 57.5
+        },
+        {
+          "ticket_id": "T-15",
+          "status": 200,
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 261,
+            "completion_tokens": 66
+          },
+          "cost_usd": 0.11864999999999999,
+          "error": null,
+          "duration_ms": 73.9
+        },
+        {
+          "ticket_id": "T-16",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 288,
+            "completion_tokens": 59
+          },
+          "cost_usd": 0.11384999999999999,
+          "error": null,
+          "duration_ms": 57.0
+        }
+      ],
+      "spend_after": 1.8915
+    },
+    {
+      "mode": "context-only",
+      "client": "cost-context",
+      "alias": "cost-context",
+      "team_id": "team-beta",
+      "max_budget": 100.0,
+      "spend_before": 0.0,
+      "calls": [
+        {
+          "ticket_id": "T-01",
+          "status": 200,
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 302,
+            "completion_tokens": 154
+          },
+          "cost_usd": 1.6079999999999999,
+          "error": null,
+          "duration_ms": 114.6
+        },
+        {
+          "ticket_id": "T-02",
+          "status": 200,
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 138
+          },
+          "cost_usd": 1.443,
+          "error": null,
+          "duration_ms": 95.3
+        },
+        {
+          "ticket_id": "T-03",
+          "status": 200,
+          "model": "support-premium",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 147
+          },
+          "cost_usd": 1.4895,
+          "error": null,
+          "duration_ms": 68.6
+        },
+        {
+          "ticket_id": "T-04",
+          "status": 200,
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 145
+          },
+          "cost_usd": 1.4849999999999999,
+          "error": null,
+          "duration_ms": 77.3
+        },
+        {
+          "ticket_id": "T-05",
+          "status": 200,
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 260,
+            "completion_tokens": 122
+          },
+          "cost_usd": 1.305,
+          "error": null,
+          "duration_ms": 63.7
+        },
+        {
+          "ticket_id": "T-06",
+          "status": 200,
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 148
+          },
+          "cost_usd": 1.5179999999999998,
+          "error": null,
+          "duration_ms": 66.0
+        },
+        {
+          "ticket_id": "T-07",
+          "status": 200,
+          "model": "support-premium",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 125
+          },
+          "cost_usd": 1.305,
+          "error": null,
+          "duration_ms": 102.3
+        },
+        {
+          "ticket_id": "T-08",
+          "status": 200,
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 139
+          },
+          "cost_usd": 1.44,
+          "error": null,
+          "duration_ms": 82.3
+        },
+        {
+          "ticket_id": "T-09",
+          "status": 200,
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 281,
+            "completion_tokens": 139
+          },
+          "cost_usd": 1.464,
+          "error": null,
+          "duration_ms": 194.0
+        },
+        {
+          "ticket_id": "T-10",
+          "status": 200,
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 250,
+            "completion_tokens": 118
+          },
+          "cost_usd": 1.26,
+          "error": null,
+          "duration_ms": 57.7
+        },
+        {
+          "ticket_id": "T-11",
+          "status": 200,
+          "model": "support-premium",
+          "category": "account",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 269,
+            "completion_tokens": 141
+          },
+          "cost_usd": 1.4609999999999999,
+          "error": null,
+          "duration_ms": 64.8
+        },
+        {
+          "ticket_id": "T-12",
+          "status": 200,
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 126
+          },
+          "cost_usd": 1.338,
+          "error": null,
+          "duration_ms": 52.7
+        },
+        {
+          "ticket_id": "T-13",
+          "status": 200,
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 264,
+            "completion_tokens": 130
+          },
+          "cost_usd": 1.371,
+          "error": null,
+          "duration_ms": 54.6
+        },
+        {
+          "ticket_id": "T-14",
+          "status": 200,
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 285,
+            "completion_tokens": 156
+          },
+          "cost_usd": 1.5975,
+          "error": null,
+          "duration_ms": 49.0
+        },
+        {
+          "ticket_id": "T-15",
+          "status": 200,
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 261,
+            "completion_tokens": 125
+          },
+          "cost_usd": 1.329,
+          "error": null,
+          "duration_ms": 72.5
+        },
+        {
+          "ticket_id": "T-16",
+          "status": 200,
+          "model": "support-premium",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 288,
+            "completion_tokens": 128
+          },
+          "cost_usd": 1.392,
+          "error": null,
+          "duration_ms": 62.1
+        }
+      ],
+      "spend_after": 22.806
+    },
+    {
+      "mode": "models-only",
+      "client": "cost-models",
+      "alias": "cost-models",
+      "team_id": "team-alpha",
+      "max_budget": 100.0,
+      "spend_before": 0.0,
+      "calls": [
+        {
+          "ticket_id": "T-01",
+          "status": 200,
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 485,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.18069999999999997,
+          "error": null,
+          "duration_ms": 146.7
+        },
+        {
+          "ticket_id": "T-02",
+          "status": 200,
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 454,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.176,
+          "error": null,
+          "duration_ms": 142.7
+        },
+        {
+          "ticket_id": "T-03",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 440,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.17489999999999997,
+          "error": null,
+          "duration_ms": 146.3
+        },
+        {
+          "ticket_id": "T-04",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 446,
+            "completion_tokens": 68
+          },
+          "cost_usd": 0.1807,
+          "error": null,
+          "duration_ms": 74.8
+        },
+        {
+          "ticket_id": "T-05",
+          "status": 200,
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 442,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.16824999999999998,
+          "error": null,
+          "duration_ms": 73.3
+        },
+        {
+          "ticket_id": "T-06",
+          "status": 200,
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 452,
+            "completion_tokens": 63
+          },
+          "cost_usd": 0.17425,
+          "error": null,
+          "duration_ms": 78.9
+        },
+        {
+          "ticket_id": "T-07",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 435,
+            "completion_tokens": 58
+          },
+          "cost_usd": 0.16499999999999998,
+          "error": null,
+          "duration_ms": 69.4
+        },
+        {
+          "ticket_id": "T-08",
+          "status": 200,
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 449,
+            "completion_tokens": 69
+          },
+          "cost_usd": 0.1804,
+          "error": null,
+          "duration_ms": 55.4
+        },
+        {
+          "ticket_id": "T-09",
+          "status": 200,
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 460,
+            "completion_tokens": 62
+          },
+          "cost_usd": 0.17389999999999997,
+          "error": null,
+          "duration_ms": 87.3
+        },
+        {
+          "ticket_id": "T-10",
+          "status": 200,
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 432,
+            "completion_tokens": 58
+          },
+          "cost_usd": 0.16435,
+          "error": null,
+          "duration_ms": 80.4
+        },
+        {
+          "ticket_id": "T-11",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 451,
+            "completion_tokens": 59
+          },
+          "cost_usd": 0.16905,
+          "error": null,
+          "duration_ms": 71.8
+        },
+        {
+          "ticket_id": "T-12",
+          "status": 200,
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 445,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.16864999999999997,
+          "error": null,
+          "duration_ms": 60.9
+        },
+        {
+          "ticket_id": "T-13",
+          "status": 200,
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 448,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.16474999999999998,
+          "error": null,
+          "duration_ms": 67.0
+        },
+        {
+          "ticket_id": "T-14",
+          "status": 200,
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 463,
+            "completion_tokens": 68
+          },
+          "cost_usd": 0.18489999999999998,
+          "error": null,
+          "duration_ms": 62.3
+        },
+        {
+          "ticket_id": "T-15",
+          "status": 200,
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 443,
+            "completion_tokens": 66
+          },
+          "cost_usd": 0.17325,
+          "error": null,
+          "duration_ms": 54.7
+        },
+        {
+          "ticket_id": "T-16",
+          "status": 200,
+          "model": "support-smart",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 475,
+            "completion_tokens": 59
+          },
+          "cost_usd": 0.16995,
+          "error": null,
+          "duration_ms": 53.8
+        }
+      ],
+      "spend_after": 2.769
+    }
+  ]
+}

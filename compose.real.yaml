@@ -1,0 +1,27 @@
+# Real-provider profile (spec.md §10, D7, D17, S12 e): an override of
+# compose.yaml used only by `make up PROFILE=real`, after the guard
+# (scripts/real_profile_guard.py) has checked the external env file. The
+# Makefile passes that file to Compose with --env-file, so its three variables
+# exist only for interpolation here and reach no service but the gateway.
+# No test or scenario starts this profile (invariant 4, D17 (4)).
+services:
+  litellm:
+    # The same pinned image as compose.yaml (S1; a unit test keeps them equal),
+    # so the pinning checks walk this file on its own too.
+    image: ghcr.io/berriai/litellm:v1.108.5-lts@sha256:008a5916c0a0ca6f4f6ad64969f6a4ef6f03ce885a639f3d97fd53665754ce48
+    command: ["--config", "/app/config/litellm.real.yaml", "--port", "4000", "--num_workers", "1"]
+    environment:
+      # Host, model and key of the upstream gateway: only from the external
+      # env file, never from .env and never committed (invariant 2, D17 (1)).
+      REAL_LLM_API_BASE: ${REAL_LLM_API_BASE:?missing in the real profile env file}
+      REAL_LLM_API_KEY: ${REAL_LLM_API_KEY:?missing in the real profile env file}
+      REAL_LLM_MODEL: ${REAL_LLM_MODEL:?missing in the real profile env file}
+    volumes:
+      # Next to config/litellm.yaml (mounted by compose.yaml), which it includes.
+      - ./config/litellm.real.yaml:/app/config/litellm.real.yaml:ro
+    labels:
+      # As for config/litellm.yaml: an edited real config recreates the gateway.
+      local-ai-platform.real-config-sha256: ${LITELLM_REAL_CONFIG_SHA256:-unknown}
+    # Outbound access for the gateway alone (spec.md §10): the bridge `edge`
+    # has a route out; every other service stays only on the internal `stand`.
+    networks: [stand, edge]

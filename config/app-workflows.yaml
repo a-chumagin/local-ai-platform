@@ -1,0 +1,37 @@
+# Workflow configurations of the demo app (spec.md §7.3, D19; plan.md step 15).
+#
+# POST /analyze/workflow takes `mode` as one of the names below. Each names the
+# model of the classify step, the model of the respond step and the customer
+# context sent to respond: `full` (the customer's whole history) or `category`
+# (only the records of the category classify returned).
+#
+# Mounted read-only into the app and read on every request, like .env.keys:
+# an edit takes effect without a restart. The app knows model names only;
+# prices, retries and limits stay in the gateway (config/litellm.yaml).
+#
+# `baseline` and `optimized` are the two modes of D09 (S9, T15). `context-only`
+# and `models-only` change one parameter of baseline each (session 3,
+# "Изменить один параметр"): only the context, only the models.
+# `real` runs both steps on the real profile's model (spec.md §8.3, R01) with the
+# context of `optimized`; it works only with client `real` in `make up PROFILE=real`.
+workflows:
+  baseline:
+    classify_model: support-premium
+    respond_model: support-premium
+    context: full
+  optimized:
+    classify_model: support-fast
+    respond_model: support-smart
+    context: category
+  context-only:
+    classify_model: support-premium
+    respond_model: support-premium
+    context: category
+  models-only:
+    classify_model: support-fast
+    respond_model: support-smart
+    context: full
+  real:
+    classify_model: support-real
+    respond_model: support-real
+    context: category

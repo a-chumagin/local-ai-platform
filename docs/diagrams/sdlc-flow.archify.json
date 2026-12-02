@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "AI-native SDLC flow",
+    "subtitle": "Plan → Design → Build, then every UAT remark as an intent through the same cycle",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/sdlc-flow.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Product owner"
+        },
+        "database": {
+          "label": "SDLC artifact"
+        },
+        "backend": {
+          "label": "Agent or manager action"
+        },
+        "security": {
+          "label": "Review and triage gate"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "owner",
+      "label": "Owner"
+    },
+    {
+      "id": "manager",
+      "label": "Manager (lead session)"
+    },
+    {
+      "id": "agents",
+      "label": "Agents"
+    }
+  ],
+  "phases": [
+    {
+      "id": "plan",
+      "label": "Plan",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "fromCol": 1,
+      "toCol": 1
+    },
+    {
+      "id": "build",
+      "label": "Build, then each intent after UAT",
+      "fromCol": 2,
+      "toCol": 5,
+      "variant": "emphasis"
+    }
+  ],
+  "groups": [
+    {
+      "id": "dev_cycle",
+      "label": "Development cycle",
+      "lane": "agents",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "idea",
+    "intent",
+    "spec",
+    "plan",
+    "developer",
+    "tester",
+    "reviewer",
+    "accept",
+    "demo"
+  ],
+  "nodes": [
+    {
+      "id": "idea",
+      "lane": "owner",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "Idea",
+      "sublabel": "problem, roles, outcome"
+    },
+    {
+      "id": "triage",
+      "lane": "owner",
+      "col": 3,
+      "type": "security",
+      "icon": "decision",
+      "label": "Triage",
+      "sublabel": "intent-analyst facts, owner confirms"
+    },
+    {
+      "id": "demo",
+      "lane": "owner",
+      "col": 5,
+      "type": "external",
+      "icon": "person",
+      "label": "Demo and UAT",
+      "sublabel": "accepts stage, leaves remarks"
+    },
+    {
+      "id": "intent",
+      "lane": "manager",
+      "col": 0,
+      "type": "database",
+      "label": "intent.md",
+      "sublabel": "decisions D1…Dn"
+    },
+    {
+      "id": "spec",
+      "lane": "manager",
+      "col": 1,
+      "type": "database",
+      "label": "spec.md",
+      "sublabel": "decisions S1…Sn, test plan"
+    },
+    {
+      "id": "plan",
+      "lane": "manager",
+      "col": 2,
+      "type": "database",
+      "label": "plan.md",
+      "sublabel": "steps grouped in stages"
+    },
+    {
+      "id": "analyst",
+      "lane": "agents",
+      "col": 0,
+      "type": "backend",
+      "label": "intent-analyst",
+      "sublabel": "facts from code, artifacts, debt"
+    },
+    {
+      "id": "developer",
+      "lane": "agents",
+      "col": 2,
+      "type": "backend",
+      "label": "developer",
+      "sublabel": "one step: code, tests, lint"
+    },
+    {
+      "id": "tester",
+      "lane": "agents",
+      "col": 3,
+      "type": "backend",
+      "label": "tester",
+      "sublabel": "test plan, mutations"
+    },
+    {
+      "id": "reviewer",
+      "lane": "agents",
+      "col": 4,
+      "type": "security",
+      "label": "reviewer",
+      "sublabel": "Codex refutes the stage"
+    },
+    {
+      "id": "accept",
+      "lane": "manager",
+      "col": 5,
+      "type": "security",
+      "icon": "decision",
+      "label": "Stage acceptance",
+      "sublabel": "Codex ran? P3 → debt.json"
+    }
+  ],
+  "edges": [
+    {
+      "id": "interview",
+      "from": "idea",
+      "to": "intent",
+      "label": "/grill-me-with-intent",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "facts",
+      "from": "analyst",
+      "to": "intent",
+      "label": "facts",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "intent-approved",
+      "from": "intent",
+      "to": "spec",
+      "label": "approved",
+      "variant": "emphasis"
+    },
+    {
+      "id": "spec-approved",
+      "from": "spec",
+      "to": "plan",
+      "label": "approved",
+      "variant": "emphasis"
+    },
+    {
+      "id": "next-step",
+      "from": "plan",
+      "to": "developer",
+      "label": "one step at a time",
+      "variant": "emphasis"
+    },
+    {
+      "id": "steps-done",
+      "from": "developer",
+      "to": "tester",
+      "label": "all steps green",
+      "variant": "emphasis"
+    },
+    {
+      "id": "to-review",
+      "from": "tester",
+      "to": "reviewer",
+      "label": "review",
+      "variant": "emphasis"
+    },
+    {
+      "id": "review-report",
+      "from": "reviewer",
+      "to": "accept",
+      "label": "findings",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "accepted",
+      "from": "accept",
+      "to": "demo",
+      "label": "accepted: e2e",
+      "variant": "emphasis"
+    },
+    {
+      "id": "review-fixes",
+      "from": "accept",
+      "to": "developer",
+      "label": "P1, P2: fixes",
+      "variant": "security",
+      "role": "return",
+      "route": "bottom-channel",
+      "fromSide": "bottom",
+      "toSide": "bottom"
+    },
+    {
+      "id": "remark",
+      "from": "demo",
+      "to": "triage",
+      "label": "remark",
+      "variant": "default",
+      "role": "return"
+    },
+    {
+      "id": "intent-cycle",
+      "from": "triage",
+      "to": "plan",
+      "label": "feature: own spec + plan",
+      "variant": "dashed",
+      "role": "return",
+      "fromSide": "left",
+      "toSide": "top"
+    },
+    {
+      "id": "bug-red",
+      "from": "triage",
+      "to": "tester",
+      "label": "bug: red test first",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "bug-fix",
+      "from": "tester",
+      "to": "developer",
+      "label": "fails now: fix",
+      "variant": "security",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Stage rules",
+      "items": [
+        "A stage closes when its artifact is committed and the owner accepts it",
+        "Recorded decisions are struck through, never revised silently"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Intents after UAT",
+      "items": [
+        "Each remark is an intent in docs/backlog/<slug>, worked in its own worktree",
+        "At triage intent-analyst lists facts and the debt.json items it touches"
+      ]
+    }
+  ]
+}

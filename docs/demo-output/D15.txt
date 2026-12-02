@@ -1,0 +1,322 @@
+D15 · Где сломалось: одна жалоба — разные причины
+=================================================
+Что показываем: Один и тот же запрос семь раз: всё в порядке, сломалась
+зависимость (провайдер), сломалось само приложение (файл конфигурации), упал
+шлюз, уже отправив запрос провайдеру, шлюз лежал ещё до запроса, провайдер
+ответил 200, но мусором, шлюз отказал по лимиту ключа. По HTTP-статусу, типу
+ошибки, trace в Phoenix и счётчику вызовов провайдера видно, где искать
+причину: 502 и красные span шлюза — у зависимости, 500 и одинокий красный
+корень — в приложении, connection_error без span шлюза — пропал сам шлюз,
+upstream_status 200 при зелёном шлюзе — сломан ответ модели, 429 при нуле
+вызовов провайдера — отказал сам шлюз.
+
+Шаги:
+  1. Шлюз запущен и готов (если прошлый прогон оборвался в акте 4 или 5),
+     лимит ключа alpha-app снова 60 в минуту (если оборвался акт 7), сброс
+     режима mock-провайдера в ok; ключи демо-команд на месте (seed).
+  2. Во всех актах один запрос: POST /analyze/workflow, клиент alpha (ключ
+     alpha-app), обращение T-01, режим optimized (classify на support-fast,
+     respond на support-smart); у каждого акта свой X-Request-ID.
+  3. Акт 1 — mock в режиме ok; trace запроса читаем из Phoenix по request ID.
+  4. Акт 2 — control API mock-провайдера: primary отвечает 503 только для
+     support-fast (имитация сбоя провайдера); тот же запрос, счётчик mock и
+     trace. Mock — снова ok.
+  5. Акт 3 — config/app-workflows.yaml перезаписан на месте невалидным YAML
+     (настоящая ошибка конфигурации, не имитация); тот же запрос; файл сразу
+     восстановлен; trace.
+  6. Акт 4 — единственное дополнительное условие: mock отвечает support-fast с
+     задержкой 4000 мс. Тот же запрос; как только счётчик mock показал, что
+     запрос у провайдера, контейнер шлюза убит (docker compose kill); ответ
+     приложения; шлюз запущен снова (docker compose start, ожидание
+     /health/readiness), mock — снова ok; записи шлюза в Admin UI → Logs
+     (spend logs) и trace.
+  7. Акт 5 — контейнер шлюза убит (docker compose kill) до запроса; тот же
+     запрос; ответ приложения и счётчик mock; шлюз запущен снова и готов;
+     trace.
+  8. Акт 6 — control API mock-провайдера: primary отвечает support-fast кодом
+     200, но текстом вместо JSON (режим malformed, имитация); тот же запрос,
+     счётчик mock и trace. Mock — снова ok.
+  9. Акт 7 — лимит ключа alpha-app снижен до 0 запросов в минуту через API
+     шлюза (/key/update, ключ тот же); тот же запрос, счётчик mock и trace;
+     лимит сразу возвращён на 60.
+  10. Сравниваем семь исходов: HTTP, тип ошибки, span в trace и span с ERROR,
+     span шлюза, вызовы провайдера.
+
+Результат:
+  Запрос всех семи актов: POST /analyze/workflow, клиент alpha,
+  обращение T-01, режим optimized.
+  Меняется только состояние одного компонента.
+
+  Акт 1 · Всё в порядке
+  Request ID: d15-ok-eed1ad553b4d
+  Ответ приложения: HTTP 200
+  Вызовов провайдера (счётчик mock): 2
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/3284538745d0a01965e92c93989e0767
+
+  Span                         Статус  Модель         Ошибка
+  ---------------------------  ------  -------------  ------
+  POST /analyze/workflow       UNSET
+    classify                   UNSET
+      llm.chat                 UNSET   support-fast
+        litellm_proxy_request  OK      support-fast
+          litellm_request      OK      support-fast
+    load_context               UNSET
+    respond                    UNSET
+      llm.chat                 UNSET   support-smart
+        litellm_proxy_request  OK      support-smart
+          litellm_request      OK      support-smart
+
+  Акт 2 · Сбой зависимости: провайдер отвечает 503 (имитация)
+  Request ID: d15-dependency-6bfaa950d816
+  Ответ приложения: HTTP 502, upstream_error, upstream_status 503
+  Вызовов провайдера (счётчик mock): 3
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/a070cd872ed6d347013a9e9f0bf60c82
+
+  Span                         Статус  Модель        Ошибка
+  ---------------------------  ------  ------------  -----------------------
+  POST /analyze/workflow       ERROR                 HTTP 502
+    classify                   ERROR                 upstream_error
+      llm.chat                 ERROR   support-fast  upstream_status 503
+        litellm_proxy_request  ERROR   support-fast  ServiceUnavailableError
+          litellm_request      ERROR   support-fast  ServiceUnavailableError
+    load_context и respond не начинались: classify упал первым.
+
+  Акт 3 · Сбой приложения: испорчен config/app-workflows.yaml
+  Request ID: d15-app_failure-a9a751b418e3
+  Ответ приложения: HTTP 500, workflow_config_error
+  Вызовов провайдера (счётчик mock): 0
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/55fee9abd07fffcaeed4e986a98dbb04
+
+  Span                    Статус  Модель  Ошибка
+  ----------------------  ------  ------  --------
+  POST /analyze/workflow  ERROR           HTTP 500
+    Файл восстановлен сразу после запроса: да.
+
+  Акт 4 · Сбой шлюза после отправки: контейнер litellm убит
+  Единственное дополнительное условие: mock отвечает support-fast с
+  задержкой 4000 мс (режим latency), чтобы шлюз упал, пока запрос у
+  провайдера.
+  Запрос дошёл до mock через 28.7 мс; docker compose kill запущен через 28.7
+  мс.
+  Приложение ответило через 124.2 мс.
+  Request ID: d15-gateway_down-4bf3dbfe5393
+  Ответ приложения: HTTP 502, upstream_error, upstream_type connection_error
+  Вызовов провайдера (счётчик mock): 1
+  upstream_status нет: ответа не пришло вовсе.
+  Шлюз запущен снова: готов через 8.9 с после docker compose start; готов
+  сейчас: да.
+  Mock после акта: режим ok.
+  Admin UI → Logs (spend logs шлюза), записей с этим request ID: 0 (ждали до
+  10 с).
+  Провайдер вызов получил; шлюз не завершил запрос, поэтому записи нет
+  (вероятно, запись пишется после ответа); вызов не учтён.
+  Kill может унести и ещё не записанные записи предыдущих актов.
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/2a5c872e66fd5f3b1b2fddab48ba5125
+
+  Span                    Статус  Модель        Ошибка
+  ----------------------  ------  ------------  ----------------
+  POST /analyze/workflow  ERROR                 HTTP 502
+    classify              ERROR                 upstream_error
+      llm.chat            ERROR   support-fast  connection_error
+
+  Акт 5 · Шлюз упал до отправки: контейнер litellm убит заранее
+  Контейнер шлюза убит до запроса (docker compose kill); /health/readiness
+  перед запросом: не отвечал.
+  Приложение ответило через 19.5 мс.
+  Request ID: d15-gateway_gone-ce59eed96748
+  Ответ приложения: HTTP 502, upstream_error, upstream_type connection_error
+  Вызовов провайдера (счётчик mock): 0
+  upstream_status нет: ответа не пришло вовсе.
+  Шлюз запущен снова: готов через 8.3 с после docker compose start; готов
+  сейчас: да.
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/287dbdd7f6d853b7913fc43d95d90b9e
+
+  Span                    Статус  Модель        Ошибка
+  ----------------------  ------  ------------  ----------------
+  POST /analyze/workflow  ERROR                 HTTP 502
+    classify              ERROR                 upstream_error
+      llm.chat            ERROR   support-fast  connection_error
+
+  Акт 6 · Провайдер ответил 200, но мусором (имитация)
+  Имитация: mock отвечает support-fast на primary кодом 200, но текстом
+  вместо JSON (режим malformed).
+  Request ID: d15-garbage-2444551af638
+  Ответ приложения: HTTP 502, upstream_error, upstream_status 200
+  Вызовов провайдера (счётчик mock): 1
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/92ace62308d865da996929682fc14037
+
+  Span                         Статус  Модель        Ошибка
+  ---------------------------  ------  ------------  -------------------------
+  POST /analyze/workflow       ERROR                 HTTP 502
+    classify                   ERROR                 upstream_error bad_output
+      llm.chat                 UNSET   support-fast
+        litellm_proxy_request  OK      support-fast
+          litellm_request      OK      support-fast
+
+  Акт 7 · Шлюз отказал по лимиту: rpm_limit ключа alpha-app
+  Лимит ключа alpha-app через /key/update (HTTP 200): rpm_limit 0 в минуту;
+  ключ тот же (токен не изменился): да.
+  Request ID: d15-limit-414639027451
+  Ответ приложения: HTTP 502, upstream_error, upstream_status 429
+  Вызовов провайдера (счётчик mock): 0
+  Лимит возвращён (HTTP 200): rpm_limit 60; ключ тот же: да; ключей с alias
+  1.
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/1f2babe0250a91342afcb5bee6c31fb4
+
+  Span                         Статус  Модель        Ошибка
+  ---------------------------  ------  ------------  -------------------
+  POST /analyze/workflow       ERROR                 HTTP 502
+    classify                   ERROR                 upstream_error
+      llm.chat                 ERROR   support-fast  upstream_status 429
+        litellm_proxy_request  ERROR   support-fast  ProxyRateLimitError
+          litellm_request      ERROR   support-fast  ProxyRateLimitError
+        litellm_proxy_request  ERROR   support-fast  ProxyRateLimitError
+          litellm_request      ERROR   support-fast  ProxyRateLimitError
+    Пар span шлюза (litellm_proxy_request → litellm_request): 2; span шлюза
+    с ERROR 4 из 4.
+
+  Сравнение: один запрос, семь исходов
+
+  Акт  Сломалось     HTTP  Тип ошибки             Span  ERROR  Шлюз  Вызовов
+  ---  ------------  ----  ---------------------  ----  -----  ----  -------
+    1  ничего         200  —                        10      0  да          2
+    2  провайдер      502  upstream_error 503        5      5  да          3
+    3  приложение     500  workflow_config_error     1      1  нет         0
+    4  шлюз упал      502  connection_error          3      3  нет         1
+    5  шлюз лежал     502  connection_error          3      3  нет         0
+    6  ответ модели   502  upstream_error 200        5      2  да          1
+    7  лимит ключа    502  upstream_error 429        7      7  да          0
+
+    Span — span в trace; ERROR — из них со статусом ERROR; Шлюз — есть ли
+    span шлюза; Вызовов — вызовов провайдера по счётчику mock.
+    Акт 4: вызовов провайдера 1, span шлюза нет, записей в логах шлюза 0 —
+    провайдер вызов получил, а ни trace, ни шлюз его не показывают.
+    Акт 5: HTTP 502, connection_error, span 3 (с ERROR 3), вызовов
+    провайдера 0 — ответ и trace те же, что в акте 4, а вызовов провайдера
+    1 и 0: различает их только счётчик провайдера.
+    Акт 6: upstream_status 200, вызовов провайдера 1, span шлюза 2 (с
+    ERROR 0), с ERROR: POST /analyze/workflow, classify — провайдер и шлюз
+    ответили 200 и зелёные, красное только приложение: сломан ответ
+    модели, а не доступность.
+    Акт 7: upstream_status 429, вызовов провайдера 0, span шлюза 4 (с
+    ERROR 4) — 429 вернул сам шлюз, до провайдера запрос не дошёл.
+
+Что открыть:
+  - Phoenix, проект support-assistant: семь trace по ссылкам выше:
+    http://127.0.0.1:6006
+  - Логи приложения: строки request со status 200, 502 и 500,
+    workflow_config_error в акте 3: make logs-app
+  - Admin UI → Logs: есть ли запись о вызове акта 4 (сравните со счётчиком
+    mock): http://127.0.0.1:4100/ui
+  - Admin UI → Virtual Keys: у ключа alpha-app снова rpm_limit 60 после акта
+    7: http://127.0.0.1:4100/ui
+
+Ожидаемый результат:
+  [ ok ] во всех семи актах один и тот же запрос: POST /analyze/workflow, те
+         же клиент, обращение и режим; у каждого акта свой request ID
+  [ ok ] акт 1: 200, модель ответа support-smart; 2 вызова провайдера без сбоя
+  [ ok ] акт 1: trace найден в Phoenix, 10 span: корень, три шага, под
+         classify и respond по llm.chat (support-fast и support-smart) со span
+         шлюза под ним; ни одного с ERROR
+  [ ok ] акт 2: 502 upstream_error с upstream_status 503; 3 вызова провайдера
+         (1 + 2 повтора), все со сбоем; backup не вызывался
+  [ ok ] акт 2: в trace корень, classify и llm.chat с ERROR (llm.chat несёт
+         app.upstream_status 503), под ним ровно один litellm_proxy_request и
+         один litellm_request, тоже с ERROR (3 попытки — один span);
+         load_context и respond не начинались
+  [ ok ] акт 3: 500 workflow_config_error; ни одного вызова провайдера
+  [ ok ] акт 3: trace — один корневой span с ERROR «HTTP 500»: ни шагов, ни
+         llm.chat, ни span шлюза
+  [ ok ] после акта 3 config/app-workflows.yaml побайтно тот же, что до него
+  [ ok ] акт 4: mock отвечает support-fast с задержкой 4000 мс; шлюз убит
+         после того, как запрос дошёл до провайдера, и раньше его ответа; 502
+         upstream_error с upstream_type connection_error и без
+         upstream_status; 1 вызов провайдера (mock внёс только задержку);
+         backup не вызывался
+  [ ok ] акт 4: в trace ровно корень, classify и llm.chat, все с ERROR
+         (llm.chat — connection_error, app.upstream_status 0: статуса нет);
+         span шлюза нет
+  [ ok ] акт 4: в логах шлюза (Admin UI → Logs, spend logs) записи об этом
+         запросе нет — вызов провайдера не учтён
+  [ ok ] после акта 4 шлюз снова запущен и готов (/health/readiness), mock
+         снова в режиме ok
+  [ ok ] акт 5: шлюз убит до запроса и не отвечал на /health/readiness; 502
+         upstream_error с upstream_type connection_error и без
+         upstream_status; 0 вызовов провайдера; после акта шлюз снова запущен
+         и готов
+  [ ok ] акт 5: в trace ровно корень, classify и llm.chat, все с ERROR
+         (llm.chat — connection_error, без upstream_status); span шлюза нет
+  [ ok ] акт 6: mock отвечает support-fast кодом 200 не-JSON (режим
+         malformed); 502 upstream_error с upstream_status 200 и upstream_type
+         bad_output; 1 вызов провайдера (на 200 нет ни повтора, ни fallback);
+         backup не вызывался
+  [ ok ] акт 6: в trace корень, classify, llm.chat и под ним
+         litellm_proxy_request и litellm_request; с ERROR только корень («HTTP
+         502») и classify («upstream_error bad_output»), llm.chat и span шлюза
+         без ERROR
+  [ ok ] акт 7: rpm_limit ключа alpha-app выставлен в 0 (/key/update, ключ тот
+         же); 502 upstream_error с upstream_status 429 и upstream_type
+         throttling_error; 0 вызовов провайдера
+  [ ok ] акт 7: в trace корень, classify и llm.chat (app.upstream_status 429),
+         под llm.chat хотя бы одна пара litellm_proxy_request →
+         litellm_request; все span с ERROR
+  [ ok ] после акта 7 rpm_limit ключа alpha-app снова 60, ключ тот же (токен
+         не изменился)
+
+Итог: ПРОЙДЕН
+
+Как читать результат:
+  - Запрос во всех актах один и тот же; меняется только состояние одного
+    компонента. Поэтому разница в ответе и в trace — это и есть урок.
+  - 502 upstream_error с полями upstream_status и upstream_type и красные span
+    шлюза (litellm_proxy_request, litellm_request) — сломалась зависимость:
+    смотрите провайдера и шлюз, а не код приложения (акт 2).
+  - 500 и один красный корневой span без шагов и без шлюза — сломалось само
+    приложение раньше, чем дошло до модели: смотрите приложение, его
+    конфигурацию и логи (акт 3).
+  - Три попытки шлюза к провайдеру в Phoenix видны как один span
+    litellm_request с ERROR, а не как три: число попыток — в счётчике
+    mock-провайдера (3) и в заголовках шлюза (x-litellm-attempted-retries),
+    наблюдение на LiteLLM 1.108.5.
+  - Статус span: ERROR — span записал ошибку; OK ставит шлюз своим span; UNSET
+    у span приложения — статус не выставлен, ошибки не было.
+  - В акте 2 после ошибки classify шаги load_context и respond не начинались:
+    trace показывает, где запрос остановился.
+  - 502 upstream_error с upstream_type connection_error и без upstream_status
+    — ответа не пришло вообще: пропал сам шлюз (акт 4). Провайдер вызов
+    получил (и выставил бы счёт), но ни trace (span шлюза нет), ни логи шлюза
+    (Admin UI → Logs) его не показывают — пробел наблюдаемости. Сравните с
+    актом 3: там span шлюза тоже нет, но и вызовов провайдера 0.
+  - Акт 5 против акта 4: ответ тот же — 502 upstream_error, connection_error,
+    без upstream_status — и trace того же вида (корень, classify, llm.chat,
+    span шлюза нет). Различает их только счётчик провайдера: в акте 4 вызов
+    дошёл до провайдера, в акте 5 шлюз лежал до запроса и вызовов 0. По ответу
+    и trace не понять, был ли вызов (и счёт) у провайдера.
+  - Акт 6: провайдер ответил 200, span шлюза зелёные (OK), llm.chat без ошибки
+    — а приложение красное: classify и корень с ERROR, 502 upstream_error с
+    upstream_status 200 и upstream_type bad_output. Доступность в порядке,
+    сломан формат ответа модели; на 200 шлюз не повторяет и не переключается
+    на backup.
+  - Акт 7: 429 вернул сам шлюз — сработал лимит ключа (rpm_limit 0), вызовов
+    провайдера 0; span шлюза есть и все с ERROR, приложение отвечает 502 с
+    upstream_status 429 и upstream_type throttling_error. Сколько пар span
+    шлюза записал отказ — в выводе акта.
+  - Сбой провайдера в акте 2 и ответ-мусор в акте 6 — имитация
+    (mock-провайдер); испорченный файл в акте 3 — настоящая ошибка
+    конфигурации, приложение отвечает на неё так же, как ответило бы в
+    эксплуатации. Файл восстановлен сразу после запроса.
+  - В акте 4 ничего не имитируется: процесс шлюза действительно убит; от mock
+    только задержка 4000 мс, чтобы шлюз упал, пока запрос у провайдера. Шлюз
+    запущен снова сразу после ответа приложения.
+  - В актах 5 и 7 тоже ничего не имитируется: в акте 5 шлюз убит по-настоящему
+    и запущен снова после ответа; в акте 7 лимит выставлен настоящему ключу
+    через API шлюза и сразу возвращён на 60, ключ не меняется.
+
+Сброс стенда: make scenario S=D15 RESET=1 (полный сброс, как make reset)

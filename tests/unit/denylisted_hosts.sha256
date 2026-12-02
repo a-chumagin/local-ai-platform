@@ -1,0 +1,9 @@
+# Invariant 2 (spec.md §9): internal hostnames that must never appear in the
+# repository, stored as SHA-256 hashes so the list itself discloses nothing.
+# One lowercase hex digest per line of the lowercased hostname; a listed
+# domain also catches its subdomains. Compute a line with:
+#   printf %s 'host.example' | shasum -a 256
+55cad7bc8be8d2eba360825c6f6354c70f015bba0b84476957d45907fe114664
+2a8e014838fb9f0520a53505094e5dad2650671fc2bd97c334eed7966a8c0fc9
+49d550ab3df273473a775126f2029b947596c6797ec196ab15a6ea238d93349b
+2e1f55a0d5fb567d0bb72d769202777b26847dfa503edc17b628dd84da5c5cf1

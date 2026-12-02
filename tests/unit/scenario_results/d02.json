@@ -1,0 +1,108 @@
+{
+  "clients": [
+    {
+      "client": "alpha",
+      "alias": "alpha-app",
+      "keys_with_alias": 1,
+      "token": "recorded-token-alpha",
+      "key_name": "sk-...0000",
+      "team_id": "team-alpha",
+      "models": [
+        "support-fast",
+        "support-smart"
+      ],
+      "max_budget": 100.0,
+      "spend_before": 0.1323,
+      "calls": [
+        {
+          "model": "support-smart",
+          "status": 200,
+          "request_id_header": "7b838912-096f-4f08-9445-745c55e0ba86",
+          "body": {
+            "request_id": "7b838912-096f-4f08-9445-745c55e0ba86",
+            "category": "account",
+            "priority": "medium",
+            "summary": "Клиенту не приходит код подтверждения для входа в личный кабинет.",
+            "suggested_reply": null,
+            "model": "support-smart",
+            "usage": {
+              "prompt_tokens": 105,
+              "completion_tokens": 32
+            },
+            "cost_usd": 0.0795
+          }
+        },
+        {
+          "model": "support-premium",
+          "status": 502,
+          "request_id_header": "b2ce0e1e-7bb6-41cd-be22-9b2f3cf4ae19",
+          "body": {
+            "error": {
+              "type": "upstream_error",
+              "upstream_status": 403,
+              "upstream_type": "key_model_access_denied",
+              "request_id": "b2ce0e1e-7bb6-41cd-be22-9b2f3cf4ae19"
+            }
+          }
+        }
+      ],
+      "spend_after": 0.2118,
+      "team_spend": 0.2118
+    },
+    {
+      "client": "beta",
+      "alias": "beta-app",
+      "keys_with_alias": 1,
+      "token": "recorded-token-beta",
+      "key_name": "sk-...1111",
+      "team_id": "team-beta",
+      "models": [
+        "support-fast",
+        "support-premium",
+        "support-smart"
+      ],
+      "max_budget": 50.0,
+      "spend_before": 0.1689,
+      "calls": [
+        {
+          "model": "support-smart",
+          "status": 200,
+          "request_id_header": "68178ce7-5e2e-48a5-9c1b-9c1bae0c4c67",
+          "body": {
+            "request_id": "68178ce7-5e2e-48a5-9c1b-9c1bae0c4c67",
+            "category": "account",
+            "priority": "medium",
+            "summary": "Клиенту не приходит код подтверждения для входа в личный кабинет.",
+            "suggested_reply": null,
+            "model": "support-smart",
+            "usage": {
+              "prompt_tokens": 105,
+              "completion_tokens": 32
+            },
+            "cost_usd": 0.0795
+          }
+        },
+        {
+          "model": "support-premium",
+          "status": 200,
+          "request_id_header": "5fcc5c6d-953c-4a11-9715-238cd1485e4d",
+          "body": {
+            "request_id": "5fcc5c6d-953c-4a11-9715-238cd1485e4d",
+            "category": "account",
+            "priority": "medium",
+            "summary": "Клиент трижды за час запрашивал код подтверждения для входа в личный кабинет, но код не пришёл; доступ к аккаунту заблокирован до решения проблемы.",
+            "suggested_reply": null,
+            "model": "support-premium",
+            "usage": {
+              "prompt_tokens": 105,
+              "completion_tokens": 52
+            },
+            "cost_usd": 0.5475
+          }
+        }
+      ],
+      "spend_after": 0.7959,
+      "team_spend": 0.7959
+    }
+  ]
+}

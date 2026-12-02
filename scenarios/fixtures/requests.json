@@ -1,0 +1,128 @@
+{
+  "description": "Synthetic customer requests of a fictional travel booking service (spec.md §4, §6.1). All names, numbers and addresses are invented; T-16 holds a synthetic e-mail on the reserved example.com domain and an obviously fake card number for the redaction scenario (D10).",
+  "categories": {
+    "booking": "changing, cancelling or correcting a reservation",
+    "payment": "charges, refunds and payment documents",
+    "account": "sign-in, profile and account security",
+    "technical": "site or app malfunction"
+  },
+  "priorities": {
+    "high": "blocks a trip or money at risk within days",
+    "medium": "needs action, no immediate deadline",
+    "low": "informational or cosmetic"
+  },
+  "requests": [
+    {
+      "ticket_id": "T-01",
+      "customer_id": "C-101",
+      "text": "Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+      "category": "booking",
+      "priority": "high"
+    },
+    {
+      "ticket_id": "T-02",
+      "customer_id": "C-102",
+      "text": "Деньги за отель списали дважды: в выписке две одинаковые операции по заказу BK-2087. Верните, пожалуйста, лишнее списание.",
+      "category": "payment",
+      "priority": "high"
+    },
+    {
+      "ticket_id": "T-03",
+      "customer_id": "C-103",
+      "text": "Не приходит код подтверждения при входе в личный кабинет, пробовал уже три раза за последний час.",
+      "category": "account",
+      "priority": "medium"
+    },
+    {
+      "ticket_id": "T-04",
+      "customer_id": "C-104",
+      "text": "Приложение закрывается при попытке открыть раздел «Мои поездки» на телефоне. Переустановка не помогла.",
+      "category": "technical",
+      "priority": "medium"
+    },
+    {
+      "ticket_id": "T-05",
+      "customer_id": "C-101",
+      "text": "Хочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно.",
+      "category": "booking",
+      "priority": "low"
+    },
+    {
+      "ticket_id": "T-06",
+      "customer_id": "C-105",
+      "text": "Отменил тур BK-3310 за 20 дней до поездки, по условиям положен полный возврат, но деньги пока не пришли. Когда ждать?",
+      "category": "payment",
+      "priority": "medium"
+    },
+    {
+      "ticket_id": "T-07",
+      "customer_id": "C-106",
+      "text": "Как поменять адрес электронной почты в профиле? Хочу получать письма на новый ящик.",
+      "category": "account",
+      "priority": "low"
+    },
+    {
+      "ticket_id": "T-08",
+      "customer_id": "C-107",
+      "text": "При оплате на сайте страница зависает на шаге подтверждения, бронь BK-4521 может сгореть через два часа.",
+      "category": "technical",
+      "priority": "high"
+    },
+    {
+      "ticket_id": "T-09",
+      "customer_id": "C-108",
+      "text": "В подтверждении бронирования BK-5120 указана неверная дата заезда в гостиницу, хотя при заказе я выбирал 5 марта. Исправьте, пожалуйста.",
+      "category": "booking",
+      "priority": "medium"
+    },
+    {
+      "ticket_id": "T-10",
+      "customer_id": "C-102",
+      "text": "Можно ли получить закрывающие документы по оплате заказа BK-2087 для бухгалтерии?",
+      "category": "payment",
+      "priority": "low"
+    },
+    {
+      "ticket_id": "T-11",
+      "customer_id": "C-109",
+      "text": "В мой аккаунт кто-то зашёл: пришло уведомление о входе с незнакомого устройства, и в профиле изменился номер телефона.",
+      "category": "account",
+      "priority": "high"
+    },
+    {
+      "ticket_id": "T-12",
+      "customer_id": "C-110",
+      "text": "На странице поиска отелей фильтр по цене иногда сбрасывается после смены дат. Мелочь, но неудобно.",
+      "category": "technical",
+      "priority": "low"
+    },
+    {
+      "ticket_id": "T-13",
+      "customer_id": "C-103",
+      "text": "Оплатил билеты по заказу BK-6034, деньги списаны, а бронь до сих пор в статусе «не оплачено». Вылет послезавтра.",
+      "category": "payment",
+      "priority": "high"
+    },
+    {
+      "ticket_id": "T-14",
+      "customer_id": "C-111",
+      "text": "Рейс по бронированию BK-7002 отменили, авиакомпания предлагает перелёт только через три дня. Помогите подобрать замену или оформить возврат.",
+      "category": "booking",
+      "priority": "high"
+    },
+    {
+      "ticket_id": "T-15",
+      "customer_id": "C-112",
+      "text": "Не получается скачать маршрутную квитанцию по заказу BK-7215: кнопка «Скачать PDF» не реагирует.",
+      "category": "technical",
+      "priority": "medium"
+    },
+    {
+      "ticket_id": "T-16",
+      "customer_id": "C-113",
+      "text": "Прошу обновить данные профиля: новая почта klient.test@example.com. И удалите, пожалуйста, сохранённую карту 1234 5678 9012 3456 — я ей больше не пользуюсь.",
+      "category": "account",
+      "priority": "medium"
+    }
+  ]
+}

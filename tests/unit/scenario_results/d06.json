@@ -1,0 +1,655 @@
+{
+  "unlimited": {
+    "alias": "d06-no-limit",
+    "team_id": "team-beta",
+    "models": [
+      "support-premium"
+    ],
+    "rpm_limit": 60,
+    "max_budget": null,
+    "calls": [
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "59",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "58",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "57",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "56",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "55",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "54",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "53",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "52",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "51",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "50",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "49",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "48",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "47",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "46",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "45",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "44",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "43",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "42",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "41",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "40",
+          "retry-after": null
+        }
+      }
+    ],
+    "provider_calls": 20,
+    "spend": 8.789999999999997,
+    "spend_wait_timeout": null,
+    "duration_ms": 6359
+  },
+  "rpm": {
+    "alias": "d06-rpm-5",
+    "team_id": "team-beta",
+    "models": [
+      "support-premium"
+    ],
+    "rpm_limit": 5,
+    "max_budget": null,
+    "calls": [
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "5",
+          "x-ratelimit-api_key-remaining-requests": "4",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "5",
+          "x-ratelimit-api_key-remaining-requests": "3",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "5",
+          "x-ratelimit-api_key-remaining-requests": "2",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "5",
+          "x-ratelimit-api_key-remaining-requests": "1",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "5",
+          "x-ratelimit-api_key-remaining-requests": "0",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "throttling_error",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": "60"
+        }
+      }
+    ],
+    "provider_calls": 5,
+    "spend": 2.1975,
+    "spend_wait_timeout": null,
+    "duration_ms": 5750
+  },
+  "budget": {
+    "alias": "d06-budget",
+    "team_id": "team-beta",
+    "models": [
+      "support-premium"
+    ],
+    "rpm_limit": 60,
+    "max_budget": 1.5,
+    "calls": [
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "59",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "58",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "57",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 200,
+        "error_type": null,
+        "cost_usd": 0.4395,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": "60",
+          "x-ratelimit-api_key-remaining-requests": "56",
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      },
+      {
+        "status": 429,
+        "error_type": "budget_exceeded",
+        "cost_usd": null,
+        "headers": {
+          "x-ratelimit-api_key-limit-requests": null,
+          "x-ratelimit-api_key-remaining-requests": null,
+          "retry-after": null
+        }
+      }
+    ],
+    "provider_calls": 4,
+    "spend": 1.758,
+    "spend_wait_timeout": null,
+    "app": {
+      "ticket_id": "T-06",
+      "status": 502,
+      "error_type": "upstream_error",
+      "upstream_status": 429,
+      "upstream_type": "budget_exceeded",
+      "provider_calls": 0
+    },
+    "duration_ms": 24724
+  }
+}

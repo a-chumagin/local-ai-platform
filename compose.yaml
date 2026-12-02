@@ -1,0 +1,268 @@
+# Local stand (spec.md §2, §10). Images are pinned by tag and digest (S1).
+# Offline profile (S12 b, §13 V10): every service is only on the internal
+# network `stand`, with no route to the internet; the host ports, bound to
+# 127.0.0.1 (S12 c), are published by the `ingress` proxy alone. Secrets come
+# from the git-ignored .env that `make up` generates.
+name: local-ai-platform
+
+services:
+  postgres:
+    image: postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make up to generate .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm -d litellm"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [stand]
+    restart: unless-stopped
+
+  litellm:
+    # S1: see spec.md §12 for the release date and the registry comparison.
+    image: ghcr.io/berriai/litellm:v1.108.5-lts@sha256:008a5916c0a0ca6f4f6ad64969f6a4ef6f03ce885a639f3d97fd53665754ce48
+    command: ["--config", "/app/config/litellm.yaml", "--port", "4000", "--num_workers", "1"]
+    environment:
+      DATABASE_URL: postgresql://litellm:${POSTGRES_PASSWORD:?run make up to generate .env}@postgres:5432/litellm
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?run make up to generate .env}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?run make up to generate .env}
+      # Admin UI login of the teaching stand: a fixed, known pair instead of
+      # the master key, so the instructor never opens .env. Ports bind to
+      # 127.0.0.1 (S12 c); override in .env if needed.
+      UI_USERNAME: ${UI_USERNAME:-admin}
+      UI_PASSWORD: ${UI_PASSWORD:-admin}
+      # Invariant 4: offline cost map, no model data fetched at start.
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      # S12 (e): model credentials are never stored in the database.
+      STORE_MODEL_IN_DB: "False"
+      # The provider key of the stand (invariant 1): only the gateway and
+      # the mock get it; config/litellm.yaml reads it as os.environ/.
+      MOCK_PROVIDER_KEY: ${MOCK_PROVIDER_KEY:?run make up to generate .env}
+      # Tracing (spec.md §10): the arize_phoenix callback of
+      # config/litellm.yaml sends OTLP/HTTP to the local Phoenix, into the
+      # app's project; no API key, Phoenix auth is off (S3).
+      PHOENIX_COLLECTOR_HTTP_ENDPOINT: http://phoenix:6006/v1/traces
+      PHOENIX_PROJECT_NAME: support-assistant
+      # Export spans within half a second instead of the SDK's 5 s, so a
+      # trace is complete soon after the request.
+      OTEL_BSP_SCHEDULE_DELAY: "500"
+      # spec.md §9 redaction, §13 V7: the callback's `raw_gen_ai_request` span
+      # copies the raw provider request and response (prompt and completion)
+      # and ignores the per-request header x-litellm-enable-message-redaction;
+      # it is emitted only when message content capture is on. Off here, so
+      # the header redacts every gateway span of a request, while the other
+      # spans still show content for requests without the header.
+      OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: "false"
+      # spec.md §6.5: the gateway's Slack-style alerts (general_settings.alerting
+      # in config/litellm.yaml) go to the local alert receiver, nowhere else.
+      SLACK_WEBHOOK_URL: http://alert-receiver:8000/alerts
+      # Alerts are queued and sent every DEFAULT_FLUSH_INTERVAL_SECONDS (5 s by
+      # default); 1 s lets D11 and T13 see them sooner.
+      DEFAULT_FLUSH_INTERVAL_SECONDS: "1"
+    volumes:
+      - ./config/litellm.yaml:/app/config/litellm.yaml:ro
+    labels:
+      # `make up` passes the hash of config/litellm.yaml: an edited config changes
+      # the label, so Compose recreates the gateway and it reads the new file
+      # (a bind-mounted file alone never triggers that; plan.md step 11).
+      local-ai-platform.config-sha256: ${LITELLM_CONFIG_SHA256:-unknown}
+    networks: [stand]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      phoenix:
+        condition: service_healthy
+      alert-receiver:
+        condition: service_healthy
+    healthcheck:
+      # The image has no curl; readiness must also report the database.
+      test:
+        - CMD
+        - python3
+        - -c
+        - >-
+          import json, urllib.request;
+          r = json.load(urllib.request.urlopen('http://127.0.0.1:4000/health/readiness', timeout=3));
+          raise SystemExit(0 if r.get('db') == 'connected' else 1)
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+    restart: unless-stopped
+
+  mock-provider:
+    # spec.md §3. Knows nothing about the gateway or the app (§2): its only
+    # setting is the provider key the gateway will present.
+    build:
+      context: .
+      dockerfile: mock-provider/Dockerfile
+    environment:
+      MOCK_PROVIDER_KEY: ${MOCK_PROVIDER_KEY:?run make up to generate .env}
+    networks: [stand]
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  alert-receiver:
+    # spec.md §2, §6.5: local Slack-style webhook receiver of the gateway's
+    # alerts. Knows nothing about the app; keeps the last 100 alerts in memory
+    # (a restart clears them) and prints one JSON line per alert
+    # (`make logs-alerts`).
+    build:
+      context: .
+      dockerfile: monitoring/Dockerfile
+    networks: [stand]
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  app:
+    # spec.md §7.1. Knows only the gateway URL and the virtual keys (§2,
+    # invariant 1): no provider key, no mock URL, no prices.
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    environment:
+      LITELLM_BASE_URL: http://litellm:4000
+      VIRTUAL_KEYS_FILE: /run/keys/virtual-keys.env
+      # Phoenix's OTLP/HTTP receiver (spec.md §10 tracing wiring).
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://phoenix:6006/v1/traces
+      # Content of the app's spans (spec.md §9): `full` (default, readable in
+      # class) or `redacted`. A caller can narrow one request to redacted with
+      # the X-Trace-Content header, never widen it; D10 uses that header.
+      TRACE_CONTENT: ${TRACE_CONTENT:-full}
+      # Workflow configurations (spec.md §7.3), read on every request.
+      APP_WORKFLOWS_FILE: /run/config/app-workflows.yaml
+      # The active release (spec.md §7.3): the configuration used when a request
+      # names none; read on every request.
+      APP_RELEASE_FILE: /run/config/app-release
+    volumes:
+      # Mounted, not baked into the image: an edit of the models or the context
+      # policy of a configuration takes effect without a rebuild or restart.
+      - ./config/app-workflows.yaml:/run/config/app-workflows.yaml:ro
+      # The virtual keys `make seed` writes. Mounted, not passed as
+      # environment, so the app reads them per request and a `make reset`
+      # that issues new keys needs no restart. `make up` creates the file
+      # empty before the first start; seed rewrites it in place.
+      - type: bind
+        source: ./.env.keys
+        target: /run/keys/virtual-keys.env
+        read_only: true
+        bind:
+          create_host_path: false
+      # The active release, git-ignored: `make release V=<name>` and `make reset`
+      # rewrite it in place, so a switch needs no restart (spec.md §7.3). `make up`
+      # creates it with `baseline` before the first start.
+      - type: bind
+        source: ./.app-release
+        target: /run/config/app-release
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [stand]
+    depends_on:
+      litellm:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  phoenix:
+    # spec.md §2, S3: trace backend and UI. Traces are kept in SQLite in the
+    # phoenix-data volume (§4). Elastic License 2.0 (S11).
+    image: arizephoenix/phoenix:version-21.0.0@sha256:1f9a144a5357b4973e93a15718f050247cb7a4ee7b7c6c06ecb91b5eed3fbaad
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      # S3: v21 turns auth on by default; the stand is local and its
+      # exporters send no credentials.
+      PHOENIX_ENABLE_AUTH: "false"
+      # Invariant 4: no request to the internet on Phoenix's own initiative
+      # (web fonts, telemetry pixels, price table updates, WASM download).
+      PHOENIX_ALLOW_EXTERNAL_RESOURCES: "false"
+      PHOENIX_TELEMETRY_ENABLED: "false"
+      PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE: "true"
+      # v21 turns on its LLM agent assistant (the /chat endpoint) and the
+      # assistant's server-side bash tool by default. The stand needs neither,
+      # and an unauthenticated UI (S3) must not run shell commands on request.
+      PHOENIX_DISABLE_AGENT_ASSISTANT: "true"
+      PHOENIX_AGENTS_DISABLE_BASH: "true"
+    volumes:
+      - phoenix-data:/mnt/data
+    networks: [stand]
+    healthcheck:
+      # The image has no shell and no curl; its Python is used instead.
+      test:
+        - CMD
+        - /usr/bin/python3.13
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:6006/healthz', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  ingress:
+    # S12 (b, c), §13 V10: the only container with a published port and the only
+    # one on a network with a route out. A TCP forwarder with a fixed table
+    # (config/ingress.conf): host port -> service; it runs none of our code and
+    # nothing from the gateway image.
+    image: nginx:1.30.5-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
+    volumes:
+      - ./config/ingress.conf:/etc/nginx/nginx.conf:ro
+    labels:
+      # As on litellm: an edited config/ingress.conf recreates the proxy on `make up`.
+      local-ai-platform.config-sha256: ${INGRESS_CONFIG_SHA256:-unknown}
+    networks: [stand, edge]
+    ports:
+      # Host ports of spec.md §2, each overridable in .env.
+      - "127.0.0.1:${LITELLM_PORT:-4100}:4000"
+      - "127.0.0.1:${APP_PORT:-8100}:8100"
+      - "127.0.0.1:${MOCK_PORT:-8180}:8180"
+      - "127.0.0.1:${PHOENIX_PORT:-6006}:6006"
+      - "127.0.0.1:${ALERTS_PORT:-9100}:9100"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "4000"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+networks:
+  # No route to the internet (V10): containers reach each other by service name only.
+  stand:
+    internal: true
+  # Ordinary bridge, only for the ingress proxy, so Docker can publish its ports.
+  edge: {}
+
+volumes:
+  pgdata:
+  phoenix-data:

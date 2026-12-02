@@ -1,0 +1,84 @@
+D10 · Чувствительные данные: redaction в trace
+==============================================
+Что показываем: Обращение T-16 содержит синтетический e-mail и номер карты. В
+режиме full они видны в trace — и в span приложения, и в span gateway; в
+режиме redacted текста промпта и ответа нет нигде, а идентификаторы для поиска
+остаются.
+
+Шаги:
+  1. Сброс режима mock-провайдера в ok; ключи демо-команд на месте (seed).
+  2. POST /analyze/workflow (optimized) с обращением T-16 без заголовка: режим
+     трассировки задаёт настройка приложения TRACE_CONTENT (по умолчанию
+     full).
+  3. Тот же запрос с заголовком X-Trace-Content: redacted — режим сужается для
+     одного запроса; приложение просит gateway скрыть сообщения (заголовок
+     x-litellm-enable-message-redaction).
+  4. Оба trace из Phoenix: в каждом span ищем e-mail и номер карты, смотрим
+     атрибуты с текстом промпта и ответа и идентификаторы.
+
+Результат:
+  Запрос full (режим в trace: full)
+  Request ID: 76b33a04-04dd-4363-8f9c-4a9e863d60c0
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/0e6847c2360886094439028901e8bd9f
+  Span                         e-mail  Карта  Промпт/ответ  ID / модель
+  ---------------------------  ------  -----  ------------  -------------
+  POST /analyze/workflow       —       —
+    classify                   —       —                    T-16
+      llm.chat                 да      да     текст         support-fast
+        litellm_proxy_request  да      да     текст         support-fast
+          litellm_request      да      да     текст         support-fast
+    load_context               —       —                    T-16
+    respond                    —       —                    T-16
+      llm.chat                 да      да     текст         support-smart
+        litellm_proxy_request  да      да     текст         support-smart
+          litellm_request      да      да     текст         support-smart
+  Стоимость по gateway: 0.113850 тестовых USD
+
+  Запрос redacted (режим в trace: redacted)
+  Request ID: 6ac4f776-7465-43b1-9a69-43fe262974d4
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/3a5ca0455d84d74035d7ffb802e2e8b2
+  Span                         e-mail  Карта  Промпт/ответ  ID / модель
+  ---------------------------  ------  -----  ------------  -------------
+  POST /analyze/workflow       —       —
+    classify                   —       —                    T-16
+      llm.chat                 —       —      заглушка      support-fast
+        litellm_proxy_request  —       —      заглушка      support-fast
+          litellm_request      —       —      заглушка      support-fast
+    load_context               —       —                    T-16
+    respond                    —       —                    T-16
+      llm.chat                 —       —      заглушка      support-smart
+        litellm_proxy_request  —       —      заглушка      support-smart
+          litellm_request      —       —      заглушка      support-smart
+  Стоимость по gateway: 0.113850 тестовых USD
+
+Что открыть:
+  - Phoenix, проект support-assistant: оба trace по ссылкам выше:
+    http://127.0.0.1:6006
+  - Логи приложения: request ID есть, текста обращения нет: make logs-app
+
+Ожидаемый результат:
+  [ ok ] оба запроса отвечают 200 с разметкой T-16; оба trace найдены в
+         Phoenix по request ID, в каждом 10 span
+  [ ok ] full: e-mail и номер карты видны в span приложения и в span gateway —
+         так выглядит утечка, которую закрывает redaction
+  [ ok ] redacted: ни e-mail, ни номера карты нет ни в одном span; текст
+         промпта и ответа заменён заглушкой и у приложения, и у gateway
+  [ ok ] redacted: request ID в корне и в span gateway, ID обращения в шагах,
+         модель в LLM-span — по ним запрос по-прежнему находится
+
+Итог: ПРОЙДЕН
+
+Как читать результат:
+  - Режим сервера задаёт TRACE_CONTENT в .env (full или redacted, после правки
+    — make up). Заголовок X-Trace-Content может только сузить режим до
+    redacted, расширить его до full нельзя.
+  - Заглушки: __REDACTED__ — у приложения (соглашение OpenInference),
+    redacted-by-litellm — у gateway.
+  - Логи приложения не содержат текст обращений и ответов ни в одном режиме
+    (make logs-app).
+  - Стоимость — из gateway; суммы trace в Phoenix завышены втрое (ограничение
+    L4).
+
+Сброс стенда: make scenario S=D10 RESET=1 (полный сброс, как make reset)

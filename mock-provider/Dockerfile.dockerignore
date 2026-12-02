@@ -1,0 +1,7 @@
+# Build context of mock-provider/Dockerfile (the repository root): only what
+# the image needs, so .env and other local files never reach the builder.
+*
+!pyproject.toml
+!uv.lock
+!mock-provider/src/
+**/__pycache__

@@ -1,0 +1,82 @@
+[project]
+name = "local-ai-platform"
+version = "0.1.0"
+description = "Local teaching stand: LLM service behind a gateway, scenarios and tests"
+requires-python = "==3.12.*"
+dependencies = []
+
+[dependency-groups]
+# Tooling, tests and scenarios at the root (PL1). Service groups are added
+# with their services; every version is pinned with == (AGENTS.md).
+dev = [
+    # Unit tests run the mock in process (spec.md §11, unit level).
+    { include-group = "mock-provider" },
+    # Unit tests of the app run it in process with the gateway replaced at
+    # the HTTP transport (S10).
+    { include-group = "app" },
+    # Unit tests run the alert receiver in process (spec.md §11, unit level).
+    { include-group = "alert-receiver" },
+    "httpx==0.28.1",
+    "pytest==9.2.0",
+    "pyyaml==6.0.3",
+    "ruff==0.17.3",
+]
+# Installed into the mock-provider image from uv.lock (spec.md §14).
+mock-provider = [
+    "fastapi==0.162.0",
+    "uvicorn==0.54.0",
+]
+# Installed into the alert-receiver image from uv.lock (spec.md §14).
+alert-receiver = [
+    "fastapi==0.162.0",
+    "uvicorn==0.54.0",
+]
+# Installed into the app image from uv.lock (spec.md §14). The gateway is
+# called with the openai client, never the litellm package (S12 d).
+app = [
+    "fastapi==0.162.0",
+    # The HTTP library of openai 3.x; unit tests replace its transport (S10).
+    "httpx2==2.16.0",
+    "openai==3.41.0",
+    # Tracing (spec.md §10): OTLP/HTTP export to Phoenix with OpenInference
+    # attribute names; spans are made by hand, no auto-instrumentation.
+    "openinference-semantic-conventions==0.1.42",
+    "opentelemetry-exporter-otlp-proto-http==1.45.1",
+    "opentelemetry-sdk==1.45.1",
+    # config/app-workflows.yaml, read per request (spec.md §7.3).
+    "pyyaml==6.0.3",
+    "uvicorn==0.54.0",
+]
+
+[tool.uv]
+package = false
+# Resolve only releases that were public for at least 14 days on the day
+# the lock was written (same aging rule as S1 for the gateway image).
+exclude-newer = "2026-10-29T00:00:00Z"
+
+[tool.uv.workspace]
+members = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".claude", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# assert is the pytest idiom; tests run git, a fixed local command.
+"tests/**" = ["S101", "S603", "S607"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Unit tests of the mock, the app and the alert receiver load their ASGI apps in
+# process (spec.md §11).
+pythonpath = ["mock-provider/src", "app/src", "monitoring/src", "."]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: no Docker, no database, no external services",
+    "integration: needs the local stand up (make up)",
+    "e2e: scenarios on the local stand",
+]

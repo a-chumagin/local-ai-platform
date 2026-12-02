@@ -1,0 +1,211 @@
+{
+  "workflow": {
+    "status": 200,
+    "request_id_header": "ee32b414-cd55-45b0-9ce8-2f4ae851ae5f",
+    "body": {
+      "request_id": "ee32b414-cd55-45b0-9ce8-2f4ae851ae5f",
+      "category": "account",
+      "priority": "medium",
+      "summary": "Не приходит код входа.",
+      "suggested_reply": "Здравствуйте! Проверьте, пожалуйста, папку «Спам» и правильность номера телефона в профиле. Если код так и не придёт, мы отправим его повторно вручную.",
+      "model": "support-smart",
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 65
+      },
+      "cost_usd": 0.1203,
+      "gateway": {
+        "model_group": "support-smart",
+        "attempted_retries": "0",
+        "attempted_fallbacks": "0"
+      },
+      "release": "optimized"
+    }
+  },
+  "mock": {
+    "mode": "latency",
+    "latency_ms": 1500,
+    "model": "support-fast",
+    "requests": 2,
+    "injected": 1
+  },
+  "trace_id": "55b540f8faf367c303a33cbb7b4ad15e",
+  "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/55b540f8faf367c303a33cbb7b4ad15e",
+  "spans": [
+    {
+      "name": "POST /analyze/workflow",
+      "depth": 0,
+      "step": null,
+      "model": null,
+      "duration_ms": 1556.0
+    },
+    {
+      "name": "classify",
+      "depth": 1,
+      "step": "classify",
+      "model": null,
+      "duration_ms": 1527.1
+    },
+    {
+      "name": "llm.chat",
+      "depth": 2,
+      "step": null,
+      "model": "support-fast",
+      "duration_ms": 1527.0
+    },
+    {
+      "name": "litellm_proxy_request",
+      "depth": 3,
+      "step": null,
+      "model": "support-fast",
+      "duration_ms": 1516.2
+    },
+    {
+      "name": "litellm_request",
+      "depth": 4,
+      "step": null,
+      "model": "support-fast",
+      "duration_ms": 1514.9
+    },
+    {
+      "name": "load_context",
+      "depth": 1,
+      "step": "load_context",
+      "model": null,
+      "duration_ms": 0.0
+    },
+    {
+      "name": "respond",
+      "depth": 1,
+      "step": "respond",
+      "model": null,
+      "duration_ms": 25.6
+    },
+    {
+      "name": "llm.chat",
+      "depth": 2,
+      "step": null,
+      "model": "support-smart",
+      "duration_ms": 25.5
+    },
+    {
+      "name": "litellm_proxy_request",
+      "depth": 3,
+      "step": null,
+      "model": "support-smart",
+      "duration_ms": 11.4
+    },
+    {
+      "name": "litellm_request",
+      "depth": 4,
+      "step": null,
+      "model": "support-smart",
+      "duration_ms": 6.9
+    }
+  ],
+  "gateway": {
+    "workflow": {
+      "status": 200,
+      "request_id_header": "ee5992fc-47f4-4d9f-9472-af7426c5b8f0",
+      "body": {
+        "request_id": "ee5992fc-47f4-4d9f-9472-af7426c5b8f0",
+        "category": "account",
+        "priority": "medium",
+        "summary": "Не приходит код входа.",
+        "suggested_reply": "Здравствуйте! Проверьте, пожалуйста, папку «Спам» и правильность номера телефона в профиле. Если код так и не придёт, мы отправим его повторно вручную.",
+        "model": "support-smart",
+        "usage": {
+          "prompt_tokens": 258,
+          "completion_tokens": 65
+        },
+        "cost_usd": 0.1203,
+        "gateway": {
+          "model_group": "support-smart",
+          "attempted_retries": "0",
+          "attempted_fallbacks": "0"
+        },
+        "release": "optimized"
+      }
+    },
+    "pause_ms": 1500,
+    "mock": {
+      "mode": "ok",
+      "requests": 2,
+      "injected": 0
+    },
+    "trace_id": "c93c90db3accd2420b222b3acf5d6763",
+    "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/c93c90db3accd2420b222b3acf5d6763",
+    "spans": [
+      {
+        "name": "POST /analyze/workflow",
+        "depth": 0,
+        "step": null,
+        "model": null,
+        "duration_ms": 1723.0
+      },
+      {
+        "name": "classify",
+        "depth": 1,
+        "step": "classify",
+        "model": null,
+        "duration_ms": 1700.4
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "step": null,
+        "model": "support-fast",
+        "duration_ms": 1700.4
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "step": null,
+        "model": "support-fast",
+        "duration_ms": 6.2
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "step": null,
+        "model": "support-fast",
+        "duration_ms": 4.7
+      },
+      {
+        "name": "load_context",
+        "depth": 1,
+        "step": "load_context",
+        "model": null,
+        "duration_ms": 0.0
+      },
+      {
+        "name": "respond",
+        "depth": 1,
+        "step": "respond",
+        "model": null,
+        "duration_ms": 19.8
+      },
+      {
+        "name": "llm.chat",
+        "depth": 2,
+        "step": null,
+        "model": "support-smart",
+        "duration_ms": 19.8
+      },
+      {
+        "name": "litellm_proxy_request",
+        "depth": 3,
+        "step": null,
+        "model": "support-smart",
+        "duration_ms": 9.2
+      },
+      {
+        "name": "litellm_request",
+        "depth": 4,
+        "step": null,
+        "model": "support-smart",
+        "duration_ms": 7.5
+      }
+    ]
+  }
+}

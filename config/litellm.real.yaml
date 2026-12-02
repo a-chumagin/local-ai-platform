@@ -1,0 +1,33 @@
+# Real-provider profile of the gateway (spec.md §10, D7, D17). Read only when
+# the stand is started with `make up PROFILE=real` (compose.real.yaml points
+# the gateway at this file); no test or scenario uses it (invariant 4).
+#
+# The offline configuration is pulled in unchanged: every mock model, the
+# reliability policy, alerts and tracing stay as in config/litellm.yaml. LiteLLM
+# merges an `include` by extending lists (model_list) and overriding every
+# other key, so this file declares nothing but the one extra model.
+#
+# Nothing corporate lives here (invariant 2, D17 (1)): the upstream host, the
+# model name and the key come from the external env file
+# (~/.config/local-ai-platform/real.env by default), which the Makefile hands to
+# Compose, and Compose passes only to the gateway container.
+include:
+  - litellm.yaml
+
+model_list:
+  # One model on an OpenAI-compatible upstream: the request goes to
+  # REAL_LLM_API_BASE as model REAL_LLM_MODEL (the `openai/<REAL_LLM_MODEL>`
+  # route of spec.md §10; `os.environ/` is resolved only for a whole value,
+  # so the provider is named by custom_llm_provider).
+  - model_name: support-real
+    litellm_params:
+      model: os.environ/REAL_LLM_MODEL
+      custom_llm_provider: openai
+      api_base: os.environ/REAL_LLM_API_BASE
+      api_key: os.environ/REAL_LLM_API_KEY
+    # Explicit test prices (test USD per token, S6): spend and budgets are
+    # computed by the same rule as for the mock models, not from a price
+    # table fetched from the internet (LITELLM_LOCAL_MODEL_COST_MAP).
+    model_info:
+      input_cost_per_token: 0.000002
+      output_cost_per_token: 0.000008

@@ -1,0 +1,117 @@
+D04 · Медленный шаг: провайдер или шлюз — находим по trace
+==========================================================
+Что показываем: Один шаг workflow стал медленным. По request ID находим trace
+в Phoenix и по длительностям span видим, какой шаг и какой вызов модели заняли
+время, и кто виноват: провайдер (акт 1) или шлюз (акт 2).
+
+Шаги:
+  1. Сброс режима mock-провайдера в ok; ключи демо-команд на месте (seed).
+  2. Control API mock-провайдера: задержка 1500 мс на primary только для
+     модели support-fast — её вызывает шаг classify режима optimized.
+  3. POST /analyze/workflow в режиме optimized: обращение T-03 от team-alpha.
+  4. Задержка снимается (режим ok); trace запроса ищем в Phoenix по request ID
+     и читаем длительность каждого span.
+  5. Акт 2: провайдер быстрый, контейнер шлюза заморожен на 1500 мс (docker
+     compose pause litellm); тот же запрос, trace из Phoenix.
+  6. Сравниваем ветку медленного шага в двух trace: llm.chat приложения против
+     litellm_proxy_request и litellm_request шлюза.
+
+Результат:
+  Request ID: 52f676cd-cfbc-48c5-8066-3593b196c26d
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/20c30f7160b0c93e401a22c70b606b32
+
+  Span                         Модель             мс
+  ---------------------------  -------------  ------
+  POST /analyze/workflow                      1541.4
+    classify                                  1518.3
+      llm.chat                 support-fast   1518.2
+        litellm_proxy_request  support-fast   1508.3
+          litellm_request      support-fast   1507.0
+    load_context                                 0.0
+    respond                                     20.0
+      llm.chat                 support-smart    19.9
+        litellm_proxy_request  support-smart     8.4
+          litellm_request      support-smart     5.1
+
+  Самый медленный путь:
+    POST /analyze/workflow → classify → llm.chat → litellm_proxy_request → litellm_request
+  Самый медленный шаг: classify — 1518.3 мс из 1541.4 мс запроса
+  Самый медленный span под ним: litellm_request (support-fast) — 1507.0 мс
+
+  Задержка mock-провайдера: 1500 мс для support-fast, задержано вызовов: 1 из 2
+  Стоимость запроса по gateway: 0.120300 тестовых USD
+
+  Акт 2 · Медленный шлюз: контейнер litellm заморожен на 1500 мс
+  Request ID: 9f73eb94-020d-4cdc-ab3f-5d09a0f11169
+  Trace в Phoenix:
+    http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/d863c050fe2158e4db6bb9b16c99a419
+
+  Span                         Модель             мс
+  ---------------------------  -------------  ------
+  POST /analyze/workflow                      1698.9
+    classify                                  1679.3
+      llm.chat                 support-fast   1679.3
+        litellm_proxy_request  support-fast      6.0
+          litellm_request      support-fast      4.5
+    load_context                                 0.0
+    respond                                     16.9
+      llm.chat                 support-smart    16.8
+        litellm_proxy_request  support-smart     7.4
+          litellm_request      support-smart     5.8
+
+  Провайдер: задержано вызовов 0 из 2
+
+  Сравнение: ветка самого медленного шага, мс
+
+  Акт          Шаг       llm.chat  proxy_request  litellm_request  до шлюза
+  -----------  --------  --------  -------------  ---------------  --------
+  1 провайдер  classify    1518.2         1508.3           1507.0       9.9
+  2 шлюз       classify    1679.3            6.0              4.5    1673.3
+
+    Акт 1: span шлюза почти равны llm.chat — время ушло у провайдера.
+    Акт 2: llm.chat долгий, span шлюза короткие — время потеряно до того,
+    как шлюз взял запрос (шлюз завис, очередь, сеть).
+
+Что открыть:
+  - Phoenix, проект support-assistant: trace по ссылке выше:
+    http://127.0.0.1:6006
+  - Логи приложения: длительность каждого шага (workflow_step): make logs-app
+
+Ожидаемый результат:
+  [ ok ] /analyze/workflow отвечает 200, модель ответа support-smart
+  [ ok ] задержка 1500 мс стояла только на support-fast и сработала ровно на
+         одном вызове из двух
+  [ ok ] trace запроса найден в Phoenix по request ID: span приложения и
+         gateway, всего 10
+  [ ok ] самый медленный шаг — classify: не короче 1500 мс, load_context и
+         respond — быстрее задержки
+  [ ok ] под classify время ушло на вызов support-fast через gateway: span
+         приложения и span gateway не короче 1500 мс
+  [ ok ] акт 2: /analyze/workflow отвечает 200, провайдер без задержки (0
+         задержанных вызовов из 2)
+  [ ok ] акт 2: trace запроса найден в Phoenix по request ID, всего 10 span
+  [ ok ] акт 2: самый медленный шаг — classify (первый вызов шлюза): llm.chat
+         не короче 1350 мс, а litellm_proxy_request шлюза короче 300 мс —
+         время потеряно до шлюза
+
+Итог: ПРОЙДЕН
+
+Как читать результат:
+  - Длительность span — время, которое Phoenix видит у шага; самый медленный
+    путь идёт от корня через самый долгий дочерний span на каждом уровне.
+  - llm.chat — вызов модели со стороны приложения; litellm_proxy_request и
+    litellm_request — тот же вызов внутри gateway. Если они почти равны, время
+    ушло у провайдера, а не в приложении (акт 1).
+  - Если llm.chat долгий, а litellm_proxy_request короткий, приложение ждало,
+    пока шлюз возьмёт запрос: шлюз завис или перегружен, очередь, сеть между
+    приложением и шлюзом (акт 2). Если litellm_proxy_request долгий, а
+    litellm_request короткий, время ушло внутри шлюза до вызова провайдера
+    (проверки ключа, лимиты, guardrails).
+  - Суммы токенов и стоимости, которые Phoenix показывает для trace, примерно
+    втрое больше реальных: один и тот же вызов модели виден в span приложения
+    (llm.chat) и в двух span gateway. Стоимость каждого отдельного span верна;
+    источник правды о расходах — gateway (spend, x-litellm-response-cost),
+    ограничение L4.
+
+Сброс стенда: make scenario S=D04 RESET=1 (полный сброс, как make reset)

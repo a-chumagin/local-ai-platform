@@ -1,0 +1,295 @@
+{
+  "transient": {
+    "call": {
+      "sent": {
+        "model": "support-smart",
+        "messages": [
+          {
+            "role": "user",
+            "content": "task: classify\nticket_id: T-05\n\nХочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно."
+          }
+        ],
+        "max_tokens": 1024
+      },
+      "status": 200,
+      "headers": {
+        "x-litellm-model-group": "support-smart",
+        "x-litellm-model-api-base": "http://mock-provider:8000/v1",
+        "x-litellm-attempted-retries": "2",
+        "x-litellm-max-retries": "2",
+        "x-litellm-attempted-fallbacks": "0"
+      },
+      "served_by": "primary",
+      "model": "support-smart",
+      "error_type": null,
+      "duration_ms": 2391
+    },
+    "mock": {
+      "primary": {
+        "requests": 3,
+        "injected": 2
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    }
+  },
+  "fallback": {
+    "call": {
+      "sent": {
+        "model": "support-smart",
+        "messages": [
+          {
+            "role": "user",
+            "content": "task: classify\nticket_id: T-05\n\nХочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно."
+          }
+        ],
+        "max_tokens": 1024
+      },
+      "status": 200,
+      "headers": {
+        "x-litellm-model-group": "support-smart-backup",
+        "x-litellm-model-api-base": "http://mock-provider:8000/backup/v1",
+        "x-litellm-attempted-retries": "0",
+        "x-litellm-max-retries": null,
+        "x-litellm-attempted-fallbacks": "1"
+      },
+      "served_by": "backup",
+      "model": "support-smart",
+      "error_type": null,
+      "duration_ms": 5077
+    },
+    "mock": {
+      "primary": {
+        "requests": 3,
+        "injected": 3
+      },
+      "backup": {
+        "requests": 1,
+        "injected": 0
+      }
+    }
+  },
+  "no_fallback": {
+    "wait": {
+      "duration_ms": 15947
+    },
+    "call": {
+      "sent": {
+        "model": "support-smart",
+        "messages": [
+          {
+            "role": "user",
+            "content": "task: classify\nticket_id: T-05\n\nХочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно."
+          }
+        ],
+        "max_tokens": 1024,
+        "disable_fallbacks": true
+      },
+      "status": 503,
+      "headers": {
+        "x-litellm-model-group": null,
+        "x-litellm-model-api-base": null,
+        "x-litellm-attempted-retries": null,
+        "x-litellm-max-retries": null,
+        "x-litellm-attempted-fallbacks": null
+      },
+      "served_by": null,
+      "model": null,
+      "error_type": "internal_server_error",
+      "duration_ms": 4769
+    },
+    "mock": {
+      "primary": {
+        "requests": 3,
+        "injected": 3
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    }
+  },
+  "bounded": {
+    "call": {
+      "status": 502,
+      "request_id_header": "5e46f282-4d8c-4d4a-8193-6f81b5615f9c",
+      "body": {
+        "error": {
+          "type": "upstream_error",
+          "upstream_status": 503,
+          "upstream_type": "internal_server_error",
+          "request_id": "5e46f282-4d8c-4d4a-8193-6f81b5615f9c"
+        }
+      },
+      "duration_ms": 10967
+    },
+    "mock": {
+      "primary": {
+        "requests": 3,
+        "injected": 3
+      },
+      "backup": {
+        "requests": 3,
+        "injected": 3
+      }
+    }
+  },
+  "recovery": {
+    "wait": {
+      "duration_ms": 15954
+    },
+    "outage": {
+      "calls": [
+        {
+          "sent": {
+            "model": "support-smart",
+            "messages": [
+              {
+                "role": "user",
+                "content": "task: classify\nticket_id: T-05\n\nХочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно."
+              }
+            ],
+            "max_tokens": 1024
+          },
+          "status": 200,
+          "headers": {
+            "x-litellm-model-group": "support-smart-backup",
+            "x-litellm-model-api-base": "http://mock-provider:8000/backup/v1",
+            "x-litellm-attempted-retries": "0",
+            "x-litellm-max-retries": null,
+            "x-litellm-attempted-fallbacks": "1"
+          },
+          "served_by": "backup",
+          "model": "support-smart",
+          "error_type": null,
+          "duration_ms": 5087,
+          "primary_calls": 3,
+          "primary_failed": 3
+        },
+        {
+          "sent": {
+            "model": "support-smart",
+            "messages": [
+              {
+                "role": "user",
+                "content": "task: classify\nticket_id: T-05\n\nХочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно."
+              }
+            ],
+            "max_tokens": 1024
+          },
+          "status": 200,
+          "headers": {
+            "x-litellm-model-group": "support-smart-backup",
+            "x-litellm-model-api-base": "http://mock-provider:8000/backup/v1",
+            "x-litellm-attempted-retries": "0",
+            "x-litellm-max-retries": null,
+            "x-litellm-attempted-fallbacks": "1"
+          },
+          "served_by": "backup",
+          "model": "support-smart",
+          "error_type": null,
+          "duration_ms": 5829,
+          "primary_calls": 3,
+          "primary_failed": 3
+        },
+        {
+          "sent": {
+            "model": "support-smart",
+            "messages": [
+              {
+                "role": "user",
+                "content": "task: classify\nticket_id: T-05\n\nХочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно."
+              }
+            ],
+            "max_tokens": 1024
+          },
+          "status": 200,
+          "headers": {
+            "x-litellm-model-group": "support-smart-backup",
+            "x-litellm-model-api-base": "http://mock-provider:8000/backup/v1",
+            "x-litellm-attempted-retries": "0",
+            "x-litellm-max-retries": null,
+            "x-litellm-attempted-fallbacks": "1"
+          },
+          "served_by": "backup",
+          "model": "support-smart",
+          "error_type": null,
+          "duration_ms": 5397,
+          "primary_calls": 1,
+          "primary_failed": 1
+        }
+      ],
+      "mock": {
+        "primary": {
+          "requests": 7,
+          "injected": 7
+        },
+        "backup": {
+          "requests": 3,
+          "injected": 0
+        }
+      }
+    },
+    "call": {
+      "sent": {
+        "model": "support-smart",
+        "messages": [
+          {
+            "role": "user",
+            "content": "task: classify\nticket_id: T-05\n\nХочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно."
+          }
+        ],
+        "max_tokens": 1024
+      },
+      "status": 200,
+      "headers": {
+        "x-litellm-model-group": "support-smart",
+        "x-litellm-model-api-base": "http://mock-provider:8000/v1",
+        "x-litellm-attempted-retries": "0",
+        "x-litellm-max-retries": null,
+        "x-litellm-attempted-fallbacks": "0"
+      },
+      "served_by": "primary",
+      "model": "support-smart",
+      "error_type": null,
+      "duration_ms": 27
+    },
+    "polls": 11,
+    "meanwhile": {
+      "sent": {
+        "model": "support-smart",
+        "messages": [
+          {
+            "role": "user",
+            "content": "task: classify\nticket_id: T-05\n\nХочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно."
+          }
+        ],
+        "max_tokens": 1024
+      },
+      "status": 200,
+      "headers": {
+        "x-litellm-model-group": "support-smart-backup",
+        "x-litellm-model-api-base": "http://mock-provider:8000/backup/v1",
+        "x-litellm-attempted-retries": "0",
+        "x-litellm-max-retries": null,
+        "x-litellm-attempted-fallbacks": "1"
+      },
+      "served_by": "backup",
+      "model": "support-smart",
+      "error_type": null,
+      "duration_ms": 45
+    },
+    "meanwhile_served": [
+      "backup"
+    ],
+    "duration_ms": 10629,
+    "mock": {
+      "primary": {
+        "requests": 1,
+        "injected": 0
+      }
+    }
+  }
+}

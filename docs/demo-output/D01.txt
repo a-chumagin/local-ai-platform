@@ -1,0 +1,53 @@
+D01 · Happy path: запрос проходит через gateway
+===============================================
+Что показываем: Приложение обращается к LLM только через gateway с виртуальным
+ключом; gateway считает токены и стоимость, ответ приходит от mock-провайдера.
+
+Шаги:
+  1. Сброс режима mock-провайдера в ok; ключи демо-команд на месте (seed).
+  2. POST /analyze: обращение T-01 от team-alpha, модель по умолчанию
+     support-smart.
+  3. POST /analyze/workflow в режиме optimized: classify на support-fast,
+     контекст клиента, respond на support-smart.
+  4. Счётчики запросов mock-провайдера до и после каждого вызова; trace
+     каждого запроса читаем из Phoenix по request ID.
+
+Результат:
+  Вызов              HTTP  Категория  Приоритет  Модель         Вход  Выход  Стоимость
+  -----------------  ----  ---------  ---------  -------------  ----  -----  ---------
+  /analyze            200  booking    high       support-smart   125     35  0.090000
+  /analyze/workflow   200  booking    high       support-smart   302     65  0.125800
+
+  Request ID /analyze: 7fa6b9d9-e2d7-4d8f-b605-b2bd7c4ed8d5
+  Request ID /analyze/workflow: 0c4f292d-8506-4a47-a2b3-90b0e45faad8
+  Запросов к mock-провайдеру (primary): 0 → 1 → 3
+  Стоимость — в тестовых USD; Вход/Выход — токены.
+
+Что открыть:
+  - Admin UI gateway, раздел Logs: два вызова alpha-app:
+    http://127.0.0.1:4100/ui
+  - Логи приложения с request ID: make logs-app
+
+Ожидаемый результат:
+  [ ok ] /analyze отвечает 200: категория и приоритет совпадают с разметкой
+         T-01, модель support-smart
+  [ ok ] стоимость /analyze = токены × тестовые цены support-smart (точность
+         1e-9)
+  [ ok ] /analyze/workflow отвечает 200: та же разметка, есть предложенный
+         ответ, модель ответа support-smart
+  [ ok ] стоимость workflow лежит между ценой всех токенов по support-fast и
+         по support-smart
+  [ ok ] у каждого ответа свой request ID, он же в заголовке X-Request-ID
+  [ ok ] до mock-провайдера дошли ровно 1 + 2 вызова (primary)
+
+Итог: ПРОЙДЕН
+
+Как читать результат:
+  - Категория и приоритет — ответ mock-провайдера, прошедший через gateway и
+    приложение.
+  - Токены — synthetic usage провайдера; стоимость посчитал gateway по
+    тестовым ценам (заголовок x-litellm-response-cost), приложение цен не
+    знает.
+  - По request ID запрос находится в логах приложения (make logs-app).
+
+Сброс стенда: make scenario S=D01 RESET=1 (полный сброс, как make reset)

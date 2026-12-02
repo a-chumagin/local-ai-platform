@@ -1,0 +1,65 @@
+{
+  "timeout": {
+    "call": {
+      "status": 502,
+      "request_id_header": "02dff67f-97b9-4850-9801-643a268d8ad2",
+      "body": {
+        "error": {
+          "type": "upstream_error",
+          "upstream_status": 408,
+          "upstream_type": "invalid_request_error",
+          "request_id": "02dff67f-97b9-4850-9801-643a268d8ad2"
+        }
+      }
+    },
+    "duration_ms": 20349.8,
+    "mock": {
+      "primary": {
+        "requests": 3,
+        "injected": 3
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    },
+    "hold_ms": 30000,
+    "timeout_s": 5,
+    "retries": 2
+  },
+  "normal": {
+    "call": {
+      "status": 200,
+      "request_id_header": "ccd84631-e90e-4c32-8a82-05a9c76bc5da",
+      "body": {
+        "request_id": "ccd84631-e90e-4c32-8a82-05a9c76bc5da",
+        "category": "booking",
+        "priority": "low",
+        "summary": "Добавить багаж в BK-1042.",
+        "suggested_reply": null,
+        "model": "support-fast",
+        "usage": {
+          "prompt_tokens": 104,
+          "completion_tokens": 21
+        },
+        "cost_usd": 0.00835,
+        "gateway": {
+          "model_group": "support-fast",
+          "attempted_retries": "0",
+          "attempted_fallbacks": "0"
+        }
+      }
+    },
+    "duration_ms": 18.5,
+    "mock": {
+      "primary": {
+        "requests": 1,
+        "injected": 0
+      },
+      "backup": {
+        "requests": 0,
+        "injected": 0
+      }
+    }
+  }
+}

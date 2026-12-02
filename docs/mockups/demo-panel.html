@@ -1,0 +1,507 @@
+<title>Демо-стенд LLM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: presenter console — scenario bar on top, the app as the user sees it on the left, the live map of the stand on the right. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#f7f8fa; --lane:#f6f8fb; --line:#d9dee6; --line-strong:#b9c1cc;
+  --fg:#16191d; --muted:#5d6672; --faint:#8a929c;
+  --accent:#1a6be0; --accent-soft:#e6effc;
+  --ok:#119a6a; --ok-soft:#e3f5ee; --err:#d6334a; --err-soft:#fde8ec; --warn:#b7791f; --warn-soft:#fdf3dc;
+  --gw:#7c4ddb; --gw-soft:#f0eafc; --store:#6a5acd; --obs:#0f8b8d; --obs-soft:#e1f4f4;
+  --chip:#eef1f5; --pill-bg:#ffffff;
+  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --dot:#d8dde4;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1216; --surface:#171b21; --surface-2:#1c2128; --lane:#141920; --line:#2b323c; --line-strong:#414a56;
+  --fg:#e9edf2; --muted:#a2acb8; --faint:#76808c;
+  --accent:#5b9bff; --accent-soft:#1a2a44;
+  --ok:#3cc795; --ok-soft:#12302a; --err:#ff6b80; --err-soft:#3a1820; --warn:#e7b04f; --warn-soft:#3a2e14;
+  --gw:#a98bff; --gw-soft:#251d3d; --store:#9b8cff; --obs:#3cc4c6; --obs-soft:#10302f;
+  --chip:#222831; --pill-bg:#1b2027; --dot:#232a33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1216; --surface:#171b21; --surface-2:#1c2128; --lane:#141920; --line:#2b323c; --line-strong:#414a56;
+  --fg:#e9edf2; --muted:#a2acb8; --faint:#76808c;
+  --accent:#5b9bff; --accent-soft:#1a2a44;
+  --ok:#3cc795; --ok-soft:#12302a; --err:#ff6b80; --err-soft:#3a1820; --warn:#e7b04f; --warn-soft:#3a2e14;
+  --gw:#a98bff; --gw-soft:#251d3d; --store:#9b8cff; --obs:#3cc4c6; --obs-soft:#10302f;
+  --chip:#222831; --pill-bg:#1b2027; --dot:#232a33; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 28px}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1680px;margin:0 auto;display:grid;gap:14px}
+
+/* header */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+.badge{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--chip);color:var(--muted);border:1px solid var(--line)}
+.badge.mock{background:var(--warn-soft);color:var(--warn);border-color:transparent;font-weight:600}
+.spacer{flex:1}
+
+/* scenario bar */
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sess{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.sess h2{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:600}
+.sess .list{display:flex;flex-wrap:wrap;gap:6px}
+.sbtn{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:5px 9px;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.sbtn b{font-family:var(--font-mono);font-size:11.5px;color:var(--faint);font-weight:500}
+.sbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn[aria-pressed="true"] b{color:rgba(255,255,255,.8)}
+.sbtn:disabled{cursor:not-allowed;opacity:.45}
+
+/* main */
+.main{display:grid;grid-template-columns:minmax(340px,0.85fr) minmax(0,1.6fr);gap:14px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.panel h3{margin:0 0 12px;font-size:19px;font-weight:700}
+.panel h4{margin:14px 0 6px;font-size:15px;font-weight:700}
+.app-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.app-head .title{font-size:20px;font-weight:700}
+select,textarea{width:100%;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);padding:9px 11px}
+textarea{min-height:120px;resize:vertical;margin-top:10px;line-height:1.5}
+.send{width:100%;margin-top:12px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px;font-weight:600;font-size:16px;cursor:pointer}
+.send:disabled{opacity:.55;cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:5px 10px;border-radius:7px;background:var(--chip);font-size:14px}
+.chip.high{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.chip.low{background:var(--ok-soft);color:var(--ok)}
+.box{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.note{color:var(--faint);font-size:13px;margin-top:6px}
+.empty{color:var(--faint);border:1px dashed var(--line-strong);border-radius:10px;padding:22px;text-align:center}
+.errbox{border:1px solid var(--err);background:var(--err-soft);border-radius:10px;padding:12px 14px}
+.errbox strong{color:var(--err)}
+details{border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--surface)}
+summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:0 12px 12px;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--font-mono);font-size:12.5px;overflow-wrap:anywhere}
+.kv a{color:var(--accent)}
+
+/* map */
+.map-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.act{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
+.act[aria-pressed="true"]{border-color:var(--gw);background:var(--gw-soft);color:var(--gw);font-weight:600}
+.question{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:15px}
+.question .q{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);padding-top:3px;white-space:nowrap}
+.svgbox{overflow-x:auto;border-radius:12px;border:1px solid var(--line);
+  background-color:var(--surface);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:16px 16px}
+svg{display:block;width:100%;min-width:720px;height:auto}
+.lane{fill:var(--lane);stroke:var(--line);stroke-width:1}
+.lane-label{font-family:var(--font-mono);font-size:12px;fill:var(--muted)}
+.edge{fill:none;stroke:var(--line-strong);stroke-width:1.6;transition:stroke .25s,stroke-width .25s}
+.edge.lit{stroke:var(--accent);stroke-width:2.6}
+.edge.ok{stroke:var(--ok);stroke-width:2.6}
+.edge.err{stroke:var(--err);stroke-width:2.6;stroke-dasharray:6 5}
+.edge.off{stroke-dasharray:4 5;opacity:.6}
+.elabel rect{fill:var(--pill-bg);stroke:var(--line);rx:9}
+.elabel text{font-family:var(--font-mono);font-size:10.5px;fill:var(--muted)}
+.node rect.box-n{fill:var(--surface);stroke-width:1.6;rx:10;transition:fill .25s,stroke .25s}
+.node .t{font-family:var(--font-mono);font-size:13.5px;font-weight:600;fill:var(--fg)}
+.node .s{font-family:var(--font-mono);font-size:10.5px;fill:var(--muted)}
+.node .ic{fill:none;stroke-width:1.5}
+.node{cursor:pointer}
+.node:hover rect.box-n{filter:brightness(.98)}
+.r-user rect.box-n{stroke:var(--line-strong)} .r-user .ic{stroke:var(--muted)}
+.r-app rect.box-n{stroke:var(--ok)} .r-app .ic{stroke:var(--ok)}
+.r-gw rect.box-n{stroke:var(--gw)} .r-gw .ic{stroke:var(--gw)}
+.r-prov rect.box-n{stroke:var(--accent)} .r-prov .ic{stroke:var(--accent)}
+.r-store rect.box-n{stroke:var(--store)} .r-store .ic{stroke:var(--store)}
+.r-obs rect.box-n{stroke:var(--obs)} .r-obs .ic{stroke:var(--obs)}
+.r-alert rect.box-n{stroke:var(--err)} .r-alert .ic{stroke:var(--err)}
+.node.st-active rect.box-n{fill:var(--accent-soft)}
+.node.st-ok rect.box-n{fill:var(--ok-soft);stroke:var(--ok)}
+.node.st-err rect.box-n{fill:var(--err-soft);stroke:var(--err)}
+.node.st-cool rect.box-n{fill:var(--warn-soft);stroke:var(--warn);stroke-dasharray:5 4}
+.node.st-off{opacity:.5} .node.st-off rect.box-n{stroke-dasharray:4 4}
+.nbadge rect{rx:9;stroke:none}
+.nbadge text{font-family:var(--font-mono);font-size:11px;font-weight:600;fill:#fff}
+.nb-err rect{fill:var(--err)} .nb-ok rect{fill:var(--ok)} .nb-warn rect{fill:var(--warn)} .nb-info rect{fill:var(--gw)}
+.packet{stroke:var(--surface);stroke-width:2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2.6px solid;vertical-align:middle;margin-right:6px}
+
+.stepper{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.stepper button{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepno{font-family:var(--font-mono);font-size:12px;color:var(--faint);white-space:nowrap}
+.caption{flex:1;min-width:220px;font-size:16px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2);min-width:0}
+.card .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.card .l{font-size:12.5px;color:var(--muted)}
+.card.ok .v{color:var(--ok)} .card.err .v{color:var(--err)} .card.warn .v{color:var(--warn)}
+.uis{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.uis span{font-size:13px;color:var(--muted);margin-right:4px}
+.uis a{border:1px solid var(--line-strong);border-radius:8px;padding:6px 11px;font-size:13.5px;color:var(--fg);text-decoration:none;background:var(--surface)}
+.uis a:hover{border-color:var(--accent);color:var(--accent)}
+.foot{font-size:12.5px;color:var(--faint)}
+
+@media (max-width:1100px){.main{grid-template-columns:1fr}.scen{grid-template-columns:1fr}}
+@media (max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1>Демо-стенд: эксплуатация LLM-сервиса</h1>
+    <span class="badge">Учебный стенд · Синтетические данные</span>
+    <span class="badge mock" id="mockBadge">Имитация сбоя: mock-провайдер</span>
+    <span class="spacer"></span>
+    <span class="foot">← → шаги · пробел — пауза</span>
+  </div>
+
+  <div class="scen" id="scen"></div>
+
+  <div class="main">
+    <!-- The application, as the support employee sees it -->
+    <section class="panel" aria-label="Приложение">
+      <div class="app-head"><span class="title">Помощник поддержки</span><span class="badge">приложение</span></div>
+      <h3>Обращение клиента</h3>
+      <select id="ticket" aria-label="Пример обращения"></select>
+      <textarea id="text" readonly aria-label="Текст обращения"></textarea>
+      <button class="send" id="send">Обработать обращение</button>
+
+      <h3 style="margin-top:20px">Результат обработки</h3>
+      <div id="result"><div class="empty">Нажмите «Обработать обращение»</div></div>
+
+      <details id="tech">
+        <summary>Технические детали: время, токены, трассировка</summary>
+        <dl class="kv" id="techkv"><dt>—</dt><dd>появятся после ответа</dd></dl>
+      </details>
+      <details>
+        <summary>Настройки демо</summary>
+        <dl class="kv" id="settings"></dl>
+      </details>
+    </section>
+
+    <!-- The map of the stand -->
+    <section class="panel" aria-label="Карта стенда">
+      <div class="map-head">
+        <h3 style="margin:0" id="mapTitle">Карта стенда</h3>
+        <span class="spacer"></span>
+        <div class="acts" id="acts"></div>
+      </div>
+      <div class="question" id="question"><span class="q">Вопрос залу</span><span id="qtext"></span></div>
+
+      <div class="svgbox">
+        <svg id="map" viewBox="0 0 970 530" role="img" aria-label="Схема пути запроса через стенд">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker>
+            <marker id="arr-lit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+            <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker>
+            <marker id="arr-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker>
+          </defs>
+          <rect class="lane" x="8" y="22" width="954" height="338" rx="12"/>
+          <text class="lane-label" x="24" y="44">01 / Путь запроса</text>
+          <rect class="lane" x="8" y="376" width="954" height="146" rx="12"/>
+          <text class="lane-label" x="24" y="398">02 / Учёт, трассы, алерты</text>
+          <g id="edges"></g>
+          <g id="nodes"></g>
+          <g id="badges"></g>
+          <circle id="packet" class="packet" r="7" cx="-20" cy="-20" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i style="border-color:var(--accent)"></i>запрос идёт</span>
+        <span><i style="border-color:var(--ok)"></i>успешный ответ</span>
+        <span><i style="border-color:var(--err);border-top-style:dashed"></i>сбой</span>
+        <span><i style="border-color:var(--line-strong);border-top-style:dashed"></i>выключено</span>
+        <span>клик по узлу — открыть настоящий интерфейс</span>
+      </div>
+
+      <div class="stepper">
+        <button id="prev" aria-label="Предыдущий шаг">←</button>
+        <button id="play">▶ Пауза</button>
+        <button id="next" aria-label="Следующий шаг">→</button>
+        <span class="stepno" id="stepno"></span>
+        <span class="caption" id="caption"></span>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="uis"><span>Реальные интерфейсы:</span>
+        <a href="http://127.0.0.1:4100/ui" target="_blank" rel="noopener">LiteLLM Admin UI</a>
+        <a href="http://127.0.0.1:6006" target="_blank" rel="noopener">Phoenix</a>
+        <a href="http://127.0.0.1:8180/control" target="_blank" rel="noopener">Mock: счётчики</a>
+        <a href="http://127.0.0.1:9100/alerts" target="_blank" rel="noopener">Алерты</a>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">Макет страницы демо (шаг 17). Цифры D05 взяты из прогона <code>make scenario S=D05</code> 13.11.2026, D01 — из <code>make check</code>. Страница пока ничего не запускает: в рабочей версии каждый шаг карты строится из событий реального прогона.</p>
+</div>
+
+<script>
+(function(){
+const UI = {
+  gw:"http://127.0.0.1:4100/ui", phoenix:"http://127.0.0.1:6006", mock:"http://127.0.0.1:8180/control",
+  alerts:"http://127.0.0.1:9100/alerts"
+};
+// ---- map geometry ----
+const W=170,H=62;
+const NODES = {
+  client:{x:20,y:160,w:W,role:"user",t:"Сотрудник",s:"браузер",ic:"user",url:null},
+  app:{x:255,y:160,w:W,role:"app",t:"Приложение",s:"FastAPI · :8100",ic:"code",url:null},
+  gw:{x:490,y:160,w:190,role:"gw",t:"LiteLLM Proxy",s:"ключи · retry · fallback",ic:"shield",url:UI.gw},
+  primary:{x:780,y:60,w:W,role:"prov",t:"primary",s:"support-smart",ic:"cpu",url:UI.mock},
+  backup:{x:780,y:160,w:W,role:"prov",t:"backup",s:"support-smart-backup",ic:"cpu",url:UI.mock},
+  real:{x:780,y:260,w:W,role:"prov",t:"Реальная LLM",s:"профиль выключен",ic:"cloud",url:null},
+  phoenix:{x:255,y:430,w:W,role:"obs",t:"Phoenix",s:"трассы · :6006",ic:"eye",url:UI.phoenix},
+  pg:{x:490,y:430,w:190,role:"store",t:"PostgreSQL",s:"ключи · расходы",ic:"db",url:UI.gw},
+  alerts:{x:780,y:430,w:W,role:"alert",t:"Алерты",s:"webhook · :9100",ic:"bell",url:UI.alerts}
+};
+const EDGES = {
+  client_app:{d:"M190 191 L255 191",label:"обращение",lx:222,ly:176},
+  app_gw:{d:"M425 191 L490 191",label:"alpha-app",lx:457,ly:176},
+  gw_primary:{d:"M680 178 C730 178 730 91 780 91"},
+  gw_backup:{d:"M680 191 L780 191",label:"fallback",lx:730,ly:176},
+  gw_real:{d:"M680 204 C730 204 730 291 780 291",off:true},
+  app_phoenix:{d:"M340 222 L340 430",label:"OTLP",lx:340,ly:326},
+  gw_phoenix:{d:"M520 222 C520 330 405 330 405 430"},
+  gw_pg:{d:"M585 222 L585 430",label:"расход",lx:585,ly:300},
+  gw_alerts:{d:"M650 222 C650 330 865 330 865 430",label:"webhook",lx:800,ly:352}
+};
+const ICONS = {
+  user:'<circle cx="9" cy="6" r="3.2"/><path d="M3 16c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/>',
+  code:'<path d="M6 5L2 9l4 4M12 5l4 4-4 4"/>',
+  shield:'<path d="M9 2l6 2.5v4.5c0 3.6-2.6 6.3-6 7.5-3.4-1.2-6-3.9-6-7.5V4.5z"/>',
+  cpu:'<rect x="4" y="4" width="10" height="10" rx="1.5"/><path d="M7 1v3M11 1v3M7 14v3M11 14v3M1 7h3M1 11h3M14 7h3M14 11h3"/>',
+  cloud:'<path d="M5 14h8.5a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 4.2 8.2 3 3 0 0 0 5 14z"/>',
+  eye:'<path d="M1.5 9S4.5 3.5 9 3.5 16.5 9 16.5 9 13.5 14.5 9 14.5 1.5 9 1.5 9z"/><circle cx="9" cy="9" r="2.3"/>',
+  db:'<ellipse cx="9" cy="4.5" rx="6" ry="2.3"/><path d="M3 4.5v9c0 1.3 2.7 2.3 6 2.3s6-1 6-2.3v-9M3 9c0 1.3 2.7 2.3 6 2.3s6-1 6-2.3"/>',
+  bell:'<path d="M4.5 12.5V8a4.5 4.5 0 0 1 9 0v4.5l1.5 1.5H3zM7.5 16a1.6 1.6 0 0 0 3 0"/>'
+};
+const NS="http://www.w3.org/2000/svg";
+const gE=document.getElementById("edges"), gN=document.getElementById("nodes"), gB=document.getElementById("badges");
+const edgeEl={}, nodeEl={};
+for(const [id,e] of Object.entries(EDGES)){
+  const p=document.createElementNS(NS,"path"); p.setAttribute("d",e.d); p.setAttribute("class","edge"+(e.off?" off":""));
+  p.setAttribute("marker-end","url(#arr)"); gE.appendChild(p); edgeEl[id]=p;
+  if(e.label){const g=document.createElementNS(NS,"g");g.setAttribute("class","elabel");
+    const w=e.label.length*6.6+14; g.innerHTML=`<rect x="${e.lx-w/2}" y="${e.ly-9}" width="${w}" height="18" rx="9"/><text x="${e.lx}" y="${e.ly+3.5}" text-anchor="middle">${e.label}</text>`;
+    gE.appendChild(g);}
+}
+for(const [id,n] of Object.entries(NODES)){
+  const g=document.createElementNS(NS,"g"); g.setAttribute("class","node r-"+n.role); g.setAttribute("tabindex","0");
+  g.setAttribute("role","link"); g.setAttribute("aria-label",n.t+(n.url?" — открыть интерфейс":""));
+  g.innerHTML=`<title>${n.t}${n.url?" — открыть: "+n.url:""}</title><rect class="box-n" x="${n.x}" y="${n.y}" width="${n.w}" height="${H}"/>
+    <g class="ic" transform="translate(${n.x+12},${n.y+12})">${ICONS[n.ic]}</g>
+    <text class="t" x="${n.x+38}" y="${n.y+26}">${n.t}</text>
+    <text class="s" x="${n.x+14}" y="${n.y+48}">${n.s}</text>`;
+  const open=()=>{ if(n.url) window.open(n.url,"_blank","noopener") || (location.href=n.url); };
+  g.addEventListener("click",open); g.addEventListener("keydown",ev=>{if(ev.key==="Enter")open();});
+  gN.appendChild(g); nodeEl[id]=g;
+}
+
+// ---- data ----
+const CAT={booking:"Бронирование",payment:"Оплата",account:"Аккаунт",technical:"Техническая проблема"};
+const PRI={high:"Высокий",medium:"Средний",low:"Низкий"};
+const TICKETS={
+ "T-01":{title:"перенос вылета",text:"Здравствуйте! Мне нужно перенести вылет по бронированию BK-1042 с 14 на 16 декабря, а регистрация открывается уже завтра. Подскажите, можно ли это сделать и сколько это стоит?",
+   cat:"booking",pri:"high",summary:"Клиент просит перенести вылет по BK-1042 с 14 на 16 декабря до начала регистрации.",
+   reply:"Здравствуйте! Мы проверим возможность переноса вылета по бронированию BK-1042 на 16 декабря и в течение часа сообщим условия и стоимость обмена."},
+ "T-02":{title:"двойное списание",text:"Деньги за отель списали дважды: в выписке две одинаковые операции по заказу BK-2087. Верните, пожалуйста, лишнее списание."},
+ "T-03":{title:"не приходит код",text:"Не приходит код подтверждения при входе в личный кабинет, пробовал уже три раза за последний час."},
+ "T-04":{title:"падает приложение",text:"Приложение закрывается при попытке открыть раздел «Мои поездки» на телефоне. Переустановка не помогла."},
+ "T-05":{title:"доп. багаж",text:"Хочу добавить в бронирование BK-1042 ещё одно место багажа. Поездка через месяц, не срочно.",
+   cat:"booking",pri:"low",summary:"Клиент хочет добавить место багажа в бронирование BK-1042.",
+   reply:"Здравствуйте! Дополнительное место багажа в бронирование BK-1042 добавить можно. Мы рассчитаем стоимость и пришлём ссылку на оплату."},
+ "T-06":{title:"возврат за тур",text:"Отменил тур BK-3310 за 20 дней до поездки, по условиям положен полный возврат, но деньги пока не пришли. Когда ждать?"}
+};
+const PATH_OUT=["client_app","app_gw"];
+const F = (o)=>o; // frame literal
+
+const SCEN = {
+ D01:{title:"D01 · Обычный запрос",ticket:"T-01",mock:false,acts:[{
+   name:"Запрос",q:"Через какие компоненты пройдёт одно обращение и какие следы оно оставит?",
+   result:{ok:true,ticket:"T-01"},
+   tech:{"request_id":"make-check-fb758bbf1f11","HTTP":"200","модель":"support-smart (primary)","стоимость":"$0.0009 (тестовые цены)","трасса":"5 span · a7dbd28d3a5e…"},
+   frames:[
+    F({cap:"Сотрудник отправляет обращение T-01 в приложение",pk:["client_app"],lit:["client_app"],n:{client:"active",app:"active"}}),
+    F({cap:"Приложение идёт в шлюз со своим виртуальным ключом alpha-app. Ключа провайдера у него нет",pk:["app_gw"],lit:["client_app","app_gw"],n:{app:"active",gw:"active"},b:{gw:["ключ ✓","info"]}}),
+    F({cap:"Шлюз проверяет ключ и модель, выбирает deployment primary",pk:["gw_primary"],lit:["client_app","app_gw","gw_primary"],n:{gw:"active",primary:"active"}}),
+    F({cap:"Модель отвечает 200",pk:["gw_primary",1],ok:["gw_primary"],lit:["client_app","app_gw"],n:{primary:"ok"},b:{primary:["200","ok"]},c:{http:["200","ok"],calls:["1","" ]}}),
+    F({cap:"Ответ возвращается сотруднику: категория, приоритет, резюме",pk:["app_gw",1],ok:["app_gw","client_app","gw_primary"],n:{primary:"ok",app:"ok",client:"ok"},b:{primary:["200","ok"]},showResult:true}),
+    F({cap:"Следы запроса: трасса в Phoenix, токены и стоимость в PostgreSQL шлюза. Откройте Phoenix и LiteLLM UI",pk:["gw_pg"],ok:["app_gw","client_app","gw_primary"],lit:["app_phoenix","gw_phoenix","gw_pg"],n:{phoenix:"active",pg:"active",primary:"ok",app:"ok",client:"ok"},b:{phoenix:["5 span","info"],pg:["$0.0009","info"],primary:["200","ok"]},c:{http:["200","ok"],calls:["1",""],cost:["$0.0009",""],spans:["5",""]}})
+   ]}]},
+
+ D05:{title:"D05 · Провайдер упал",ticket:"T-05",mock:true,acts:[
+  {name:"1 · Кратковременный сбой",q:"Primary дважды ответит 503, потом заработает. Что увидит сотрудник?",
+   result:{ok:true,ticket:"T-05"},
+   tech:{"HTTP":"200","ответил":"primary","x-litellm-attempted-retries":"2","x-litellm-attempted-fallbacks":"0","mock primary":"3 вызова, 2 сбоя","mock backup":"0"},
+   frames:[
+    F({cap:"Сотрудник отправляет обращение T-05",pk:["client_app"],lit:["client_app"],n:{client:"active",app:"active"}}),
+    F({cap:"Приложение → шлюз с ключом alpha-app",pk:["app_gw"],lit:PATH_OUT,n:{gw:"active"}}),
+    F({cap:"Попытка 1: primary отвечает 503",pk:["gw_primary"],lit:PATH_OUT,err:["gw_primary"],n:{gw:"active",primary:"err"},b:{primary:["503 · 1/1","err"]},c:{calls:["1",""],retries:["0",""]}}),
+    F({cap:"Retry 1: шлюз повторяет запрос — снова 503",pk:["gw_primary"],lit:PATH_OUT,err:["gw_primary"],n:{gw:"active",primary:"err"},b:{primary:["503 · 2/2","err"],gw:["retry 1","info"]},c:{calls:["2",""],retries:["1","warn"]}}),
+    F({cap:"Retry 2: primary ответил 200",pk:["gw_primary",1],lit:PATH_OUT,ok:["gw_primary"],n:{gw:"active",primary:"ok"},b:{primary:["200 · 3 вызова","ok"],gw:["retry 2","info"]},c:{calls:["3",""],retries:["2","warn"]}}),
+    F({cap:"Сотрудник получает обычный ответ 200 и ничего не знает о сбое. Сбой видно только в заголовках шлюза и счётчиках mock",pk:["app_gw",1],ok:["gw_primary","app_gw","client_app"],n:{primary:"ok",app:"ok",client:"ok"},b:{primary:["200 · 3 вызова","ok"],gw:["retries 2","info"]},showResult:true,c:{http:["200","ok"],calls:["3",""],retries:["2","warn"],fallbacks:["0",""]}})
+   ]},
+  {name:"2 · Primary лежит",q:"Primary не отвечает совсем. Получит ли сотрудник ответ? Какой ценой?",
+   result:{ok:true,ticket:"T-05"},
+   tech:{"HTTP":"200","ответил":"backup","x-litellm-model-group":"support-smart-backup","x-litellm-attempted-fallbacks":"1","mock primary":"3 вызова, 3 сбоя","mock backup":"1 вызов, 0 сбоев"},
+   frames:[
+    F({cap:"Сотрудник отправляет обращение T-05",pk:["client_app"],lit:["client_app"],n:{client:"active",app:"active"}}),
+    F({cap:"Приложение → шлюз с ключом alpha-app",pk:["app_gw"],lit:PATH_OUT,n:{gw:"active"}}),
+    F({cap:"Primary: 503, retry — 503, retry — 503. Все три попытки провалились",pk:["gw_primary"],lit:PATH_OUT,err:["gw_primary"],n:{gw:"active",primary:"err"},b:{primary:["503 · 3/3","err"]},c:{calls:["3",""],fallbacks:["0",""]}}),
+    F({cap:"Fallback: шлюз переключается на резервный deployment support-smart-backup",pk:["gw_backup"],lit:PATH_OUT.concat(["gw_backup"]),err:["gw_primary"],n:{gw:"active",primary:"err",backup:"active"},b:{primary:["503 · 3/3","err"],gw:["fallback","info"]},c:{calls:["4",""],fallbacks:["1","warn"]}}),
+    F({cap:"Backup отвечает 200",pk:["gw_backup",1],lit:PATH_OUT,ok:["gw_backup"],err:["gw_primary"],n:{primary:"err",backup:"ok"},b:{primary:["503 · 3/3","err"],backup:["200 · 1","ok"]}}),
+    F({cap:"Сотрудник получает ответ. Цена: 3 лишних вызова и выше задержка. Ответила другая модель — fallback тоже нужно проверять",pk:["app_gw",1],ok:["gw_backup","app_gw","client_app"],err:["gw_primary"],n:{primary:"err",backup:"ok",app:"ok",client:"ok"},b:{primary:["503 · 3/3","err"],backup:["200 · 1","ok"]},showResult:true,c:{http:["200","ok"],calls:["4",""],retries:["2",""],fallbacks:["1","warn"]}})
+   ]},
+  {name:"3 · Лежат оба",q:"Не отвечают ни primary, ни backup. Сколько вызовов сделает шлюз, прежде чем сдаться?",
+   result:{ok:false},
+   tech:{"HTTP приложения":"502 upstream_error","ответ шлюза":"429 all_deployments_in_cooldown","mock primary":"1 вызов, 1 сбой","mock backup":"3 вызова, 3 сбоя","граница":"6 вызовов (инвариант 5)"},
+   frames:[
+    F({cap:"Сотрудник отправляет обращение T-05",pk:["client_app"],lit:["client_app"],n:{client:"active",app:"active"}}),
+    F({cap:"Приложение → шлюз с ключом alpha-app",pk:["app_gw"],lit:PATH_OUT,n:{gw:"active"}}),
+    F({cap:"Primary: 503. После серии сбоев шлюз выводит его из ротации на 15 с (cooldown)",pk:["gw_primary"],lit:PATH_OUT,err:["gw_primary"],n:{gw:"active",primary:"cool"},b:{primary:["cooldown 15 с","warn"]},c:{calls:["1",""]}}),
+    F({cap:"Fallback на backup: 503, retry — 503, retry — 503",pk:["gw_backup"],lit:PATH_OUT,err:["gw_primary","gw_backup"],n:{gw:"active",primary:"cool",backup:"err"},b:{primary:["cooldown 15 с","warn"],backup:["503 · 3/3","err"]},c:{calls:["4",""]}}),
+    F({cap:"Шлюз сдаётся: 429 all_deployments_in_cooldown. Это не лимит частоты, хотя код тот же",pk:["app_gw",1],lit:[],err:["gw_primary","gw_backup","app_gw"],n:{gw:"err",primary:"cool",backup:"err"},b:{primary:["cooldown 15 с","warn"],backup:["503 · 3/3","err"],gw:["429","err"]}}),
+    F({cap:"Приложение отвечает 502 upstream_error: виноват провайдер, а не приложение. Вызовов 4 при границе 6",pk:["client_app",1],err:["gw_primary","gw_backup","app_gw","client_app"],n:{gw:"err",primary:"cool",backup:"err",app:"err",client:"err"},b:{primary:["cooldown 15 с","warn"],backup:["503 · 3/3","err"],gw:["429","err"],app:["502","err"]},showResult:true,c:{http:["502","err"],calls:["4 / 6",""],retries:["2",""],fallbacks:["1","warn"]}})
+   ]},
+  {name:"4 · Восстановление",q:"Провайдер починился. Когда запросы снова пойдут на primary?",
+   result:{ok:true,ticket:"T-05"},
+   tech:{"запросов до primary":"5","время до ответа primary":"4243 мс","x-litellm-model-api-base":"…/v1 (primary)","cooldown":"15 с"},
+   frames:[
+    F({cap:"Mock снова в норме. Шлюз этого ещё не знает: primary в cooldown",n:{primary:"cool"},b:{primary:["cooldown","warn"]},c:{http:["—",""],calls:["0",""]}}),
+    F({cap:"Запросы 1–4: primary в cooldown, их обслуживает backup",pk:["gw_backup",1],lit:PATH_OUT,ok:["gw_backup"],n:{primary:"cool",backup:"ok",gw:"active"},b:{primary:["cooldown","warn"],backup:["200 × 4","ok"]},c:{http:["200","ok"],calls:["4",""]}}),
+    F({cap:"Запрос 5: cooldown закончился, ответил primary — через 4,2 с после починки",pk:["gw_primary",1],lit:PATH_OUT,ok:["gw_primary"],n:{primary:"ok",backup:"idle",gw:"active"},b:{primary:["200","ok"]},c:{http:["200","ok"],calls:["5",""],time:["4,2 с",""]}}),
+    F({cap:"Сотрудник снова получает ответы от основной модели",pk:["app_gw",1],ok:["gw_primary","app_gw","client_app"],n:{primary:"ok",app:"ok",client:"ok"},b:{primary:["200","ok"]},showResult:true,c:{http:["200","ok"],calls:["5",""],time:["4,2 с",""]}})
+   ]}
+ ]}
+};
+const SESSIONS=[
+ {name:"Занятие 1 · От прототипа к сервису",items:[["D01","Обычный запрос"],["D02","Две команды"],["D03","Чужой ключ"]]},
+ {name:"Занятие 2 · Надёжность и наблюдаемость",items:[["D04","Медленный провайдер"],["D05","Провайдер упал"],["D12","Таймаут"],["D13","200, но неверно"],["D10","Персональные данные"],["D11","Алерты"]]},
+ {name:"Занятие 3 · Стоимость и изменения",items:[["D06","Лимиты ключа"],["D07","Дорогая нагрузка"],["D09","Оптимизация"],["D14","Выпуск и откат"]]}
+];
+const CARD_DEF=[["http","HTTP сотруднику"],["calls","вызовов провайдера"],["retries","retries"],["fallbacks","fallbacks"],["cost","стоимость"],["spans","span в трассе"],["time","время до primary"]];
+
+// ---- state ----
+let S={id:"D05",act:0,i:0,playing:false,timer:null,started:false};
+const $=id=>document.getElementById(id);
+
+function renderScenBar(){
+  $("scen").innerHTML="";
+  for(const s of SESSIONS){
+    const d=document.createElement("div"); d.className="sess";
+    d.innerHTML=`<h2>${s.name}</h2><div class="list"></div>`;
+    for(const [id,name] of s.items){
+      const b=document.createElement("button"); b.className="sbtn"; b.innerHTML=`<b>${id}</b>${name}`;
+      b.setAttribute("aria-pressed",String(id===S.id));
+      if(!SCEN[id]){b.disabled=true;b.title="В макете не показан";}
+      b.onclick=()=>selectScenario(id);
+      d.querySelector(".list").appendChild(b);
+    }
+    $("scen").appendChild(d);
+  }
+}
+function selectScenario(id){S.id=id;S.act=0;renderScenBar();setup();}
+function act(){return SCEN[S.id].acts[S.act];}
+function setup(){
+  stop(); S.i=-1; S.started=false;
+  const sc=SCEN[S.id];
+  $("mockBadge").hidden=!sc.mock;
+  $("mapTitle").textContent=sc.title;
+  // acts
+  $("acts").innerHTML="";
+  if(sc.acts.length>1) sc.acts.forEach((a,k)=>{const b=document.createElement("button");b.className="act";b.textContent=a.name;
+    b.setAttribute("aria-pressed",String(k===S.act));b.onclick=()=>{S.act=k;setup();};$("acts").appendChild(b);});
+  $("qtext").textContent=act().q;
+  // ticket picker
+  const sel=$("ticket"); sel.innerHTML="";
+  for(const [k,t] of Object.entries(TICKETS)){const o=document.createElement("option");o.value=k;o.textContent=`${k} · ${t.title}`;o.disabled=(k!==sc.ticket);sel.appendChild(o);}
+  sel.value=sc.ticket; $("text").value=TICKETS[sc.ticket].text;
+  $("settings").innerHTML=`<dt>Команда</dt><dd>team-alpha (ключ alpha-app)</dd><dt>Модель</dt><dd>support-smart</dd><dt>Вызов</dt><dd>${S.id==="D01"?"POST /analyze":"POST /analyze/workflow"}</dd><dt>Провайдер</dt><dd>${sc.mock?"mock (имитация)":"mock"}</dd>`;
+  $("result").innerHTML='<div class="empty">Нажмите «Обработать обращение»</div>';
+  $("techkv").innerHTML="<dt>—</dt><dd>появятся после ответа</dd>";
+  $("send").disabled=false; $("send").textContent="Обработать обращение";
+  paint(null); renderCards({}); $("caption").textContent="Стенд подготовлен. Задайте вопрос залу и отправьте обращение"; updStep();
+}
+function updStep(){
+  const n=act().frames.length;
+  $("stepno").textContent=S.i<0?`шаг 0 / ${n}`:`шаг ${S.i+1} / ${n}`;
+  $("prev").disabled=S.i<=0; $("next").disabled=S.i>=n-1;
+  $("play").textContent=S.playing?"❚❚ Пауза":"▶ Дальше сам";
+}
+function paint(fr){
+  for(const [id,el] of Object.entries(edgeEl)){
+    let cls="edge"+(EDGES[id].off?" off":""), m="arr";
+    if(fr){ if(fr.lit&&fr.lit.includes(id)){cls+=" lit";m="arr-lit";}
+      if(fr.ok&&fr.ok.includes(id)){cls+=" ok";m="arr-ok";}
+      if(fr.err&&fr.err.includes(id)){cls+=" err";m="arr-err";} }
+    el.setAttribute("class",cls); el.setAttribute("marker-end",`url(#${m})`);
+  }
+  for(const [id,g] of Object.entries(nodeEl)){
+    let st=(fr&&fr.n&&fr.n[id])||"";
+    if(id==="real") st="off";
+    g.setAttribute("class",`node r-${NODES[id].role}`+(st&&st!=="idle"?` st-${st}`:""));
+  }
+  gB.innerHTML="";
+  if(fr&&fr.b) for(const [id,[txt,kind]] of Object.entries(fr.b)){
+    const n=NODES[id]; const w=txt.length*7+16; const x=n.x+n.w-w+8, y=n.y-11;
+    const g=document.createElementNS(NS,"g"); g.setAttribute("class","nbadge nb-"+kind);
+    g.innerHTML=`<rect x="${x}" y="${y}" width="${w}" height="20"/><text x="${x+w/2}" y="${y+14}" text-anchor="middle">${txt}</text>`;
+    gB.appendChild(g);
+  }
+}
+function renderCards(c){
+  const keep=CARD_DEF.filter(([k])=>c[k]);
+  const list=keep.length?keep:CARD_DEF.slice(0,4);
+  $("cards").innerHTML=list.slice(0,4).map(([k,l])=>{const v=c[k]||["—",""];return `<div class="card ${v[1]}"><div class="v">${v[0]}</div><div class="l">${l}</div></div>`;}).join("");
+}
+let cardsAcc={};
+function show(i){
+  const fr=act().frames[i]; S.i=i;
+  // accumulate cards up to i
+  cardsAcc={}; for(let k=0;k<=i;k++){Object.assign(cardsAcc,act().frames[k].c||{});}
+  paint(fr); renderCards(cardsAcc); $("caption").textContent=fr.cap; updStep();
+  if(fr.pk) runPacket(fr.pk[0],!!fr.pk[1],fr);
+  const shown=act().frames.slice(0,i+1).some(f=>f.showResult);
+  if(shown) renderResult(); else {$("result").innerHTML='<div class="empty">Обрабатывается…</div>';}
+}
+function renderResult(){
+  const a=act(), r=a.result;
+  if(r.ok){const t=TICKETS[r.ticket];
+    $("result").innerHTML=`<div class="chips"><span class="chip">Категория: ${CAT[t.cat]}</span><span class="chip ${t.pri}">Приоритет: ${PRI[t.pri]}</span></div>
+     <h4>Краткое содержание</h4><div class="box">${t.summary}</div>
+     <h4>Черновик ответа</h4><div class="box">${t.reply}</div><div class="note">Ответ проверяет сотрудник перед отправкой</div>`;
+  } else {
+    $("result").innerHTML=`<div class="errbox"><strong>Обращение не обработано.</strong><br>Сервис моделей сейчас недоступен. Повторите через минуту или обработайте обращение вручную.</div>`;
+  }
+  $("techkv").innerHTML=Object.entries(a.tech).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")+
+    `<dt>трасса</dt><dd><a href="${UI.phoenix}" target="_blank" rel="noopener">открыть в Phoenix</a></dd>`;
+}
+// packet animation along an edge
+let raf=null;
+function runPacket(edgeId,back,fr){
+  const p=edgeEl[edgeId], c=$("packet"); cancelAnimationFrame(raf);
+  const color = (fr.err&&fr.err.includes(edgeId))?"var(--err)":(fr.ok&&fr.ok.includes(edgeId))?"var(--ok)":"var(--accent)";
+  c.setAttribute("fill",color);
+  const L=p.getTotalLength(); const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dur=reduce?1:750, t0=performance.now();
+  const tick=now=>{const k=Math.min(1,(now-t0)/dur); const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    const pt=p.getPointAtLength((back?1-e:e)*L); c.setAttribute("cx",pt.x); c.setAttribute("cy",pt.y);
+    if(k<1) raf=requestAnimationFrame(tick);};
+  raf=requestAnimationFrame(tick);
+}
+function next(){const n=act().frames.length; if(S.i<n-1) show(S.i+1); else stop();}
+function prev(){if(S.i>0) show(S.i-1);}
+function play(){S.playing=true; updStep(); clearInterval(S.timer); S.timer=setInterval(()=>{ if(S.i>=act().frames.length-1){stop();return;} next();},1900);}
+function stop(){S.playing=false; clearInterval(S.timer); if($("play")) updStep();}
+
+$("send").onclick=()=>{S.started=true; $("send").disabled=true; $("send").textContent="Отправлено"; show(0); play();};
+$("next").onclick=()=>{stop(); if(S.i<0){$("send").click();stop();} else next();};
+$("prev").onclick=()=>{stop(); prev();};
+$("play").onclick=()=>{ if(S.playing) stop(); else { if(S.i<0) $("send").click(); else play(); } };
+document.addEventListener("keydown",ev=>{
+  if(ev.target.closest("select,textarea,input")) return;
+  if(ev.key==="ArrowRight"){ev.preventDefault();$("next").click();}
+  else if(ev.key==="ArrowLeft"){ev.preventDefault();$("prev").click();}
+  else if(ev.key===" "){ev.preventDefault();$("play").click();}
+});
+renderScenBar(); setup();
+})();
+</script>

@@ -1,0 +1,209 @@
+{
+  "mock_requests": [
+    {
+      "primary": 0,
+      "backup": 0
+    },
+    {
+      "primary": 1,
+      "backup": 0
+    },
+    {
+      "primary": 3,
+      "backup": 0
+    }
+  ],
+  "analyze": {
+    "status": 200,
+    "request_id_header": "c69bd589-28d3-4cb6-a77e-2e5e153d20e8",
+    "body": {
+      "request_id": "c69bd589-28d3-4cb6-a77e-2e5e153d20e8",
+      "category": "booking",
+      "priority": "high",
+      "summary": "Клиент просит перенести вылет по BK-1042 с 14 на 16 декабря до начала регистрации.",
+      "suggested_reply": null,
+      "model": "support-smart",
+      "usage": {
+        "prompt_tokens": 125,
+        "completion_tokens": 35
+      },
+      "cost_usd": 0.09,
+      "gateway": {
+        "model_group": "support-smart",
+        "attempted_retries": "0",
+        "attempted_fallbacks": "0"
+      }
+    }
+  },
+  "traces": {
+    "analyze": {
+      "trace_id": "1aaf22cfb8aa323a3b790945f99078bb",
+      "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/1aaf22cfb8aa323a3b790945f99078bb",
+      "spans": [
+        {
+          "name": "POST /analyze",
+          "depth": 0,
+          "step": null,
+          "model": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "records": null
+        },
+        {
+          "name": "classify",
+          "depth": 1,
+          "step": "classify",
+          "model": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "records": null
+        },
+        {
+          "name": "llm.chat",
+          "depth": 2,
+          "step": null,
+          "model": "support-smart",
+          "prompt_tokens": 125,
+          "completion_tokens": 35,
+          "records": null
+        },
+        {
+          "name": "litellm_proxy_request",
+          "depth": 3,
+          "step": null,
+          "model": "support-smart",
+          "prompt_tokens": 125,
+          "completion_tokens": 35,
+          "records": null
+        },
+        {
+          "name": "litellm_request",
+          "depth": 4,
+          "step": null,
+          "model": "support-smart",
+          "prompt_tokens": 125,
+          "completion_tokens": 35,
+          "records": null
+        }
+      ]
+    },
+    "workflow": {
+      "trace_id": "be2a341cbb03c93939774fc798483a5b",
+      "trace_url": "http://127.0.0.1:6006/projects/UHJvamVjdDoy/traces/be2a341cbb03c93939774fc798483a5b",
+      "spans": [
+        {
+          "name": "POST /analyze/workflow",
+          "depth": 0,
+          "step": null,
+          "model": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "records": null
+        },
+        {
+          "name": "classify",
+          "depth": 1,
+          "step": "classify",
+          "model": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "records": null
+        },
+        {
+          "name": "llm.chat",
+          "depth": 2,
+          "step": null,
+          "model": "support-fast",
+          "prompt_tokens": 125,
+          "completion_tokens": 23,
+          "records": null
+        },
+        {
+          "name": "litellm_proxy_request",
+          "depth": 3,
+          "step": null,
+          "model": "support-fast",
+          "prompt_tokens": 125,
+          "completion_tokens": 23,
+          "records": null
+        },
+        {
+          "name": "litellm_request",
+          "depth": 4,
+          "step": null,
+          "model": "support-fast",
+          "prompt_tokens": 125,
+          "completion_tokens": 23,
+          "records": null
+        },
+        {
+          "name": "load_context",
+          "depth": 1,
+          "step": "load_context",
+          "model": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "records": 2
+        },
+        {
+          "name": "respond",
+          "depth": 1,
+          "step": "respond",
+          "model": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "records": null
+        },
+        {
+          "name": "llm.chat",
+          "depth": 2,
+          "step": null,
+          "model": "support-smart",
+          "prompt_tokens": 177,
+          "completion_tokens": 42,
+          "records": null
+        },
+        {
+          "name": "litellm_proxy_request",
+          "depth": 3,
+          "step": null,
+          "model": "support-smart",
+          "prompt_tokens": 177,
+          "completion_tokens": 42,
+          "records": null
+        },
+        {
+          "name": "litellm_request",
+          "depth": 4,
+          "step": null,
+          "model": "support-smart",
+          "prompt_tokens": 177,
+          "completion_tokens": 42,
+          "records": null
+        }
+      ]
+    }
+  },
+  "workflow": {
+    "status": 200,
+    "request_id_header": "7d76ee0c-dab9-4c05-a9c8-03ffc92728c2",
+    "body": {
+      "request_id": "7d76ee0c-dab9-4c05-a9c8-03ffc92728c2",
+      "category": "booking",
+      "priority": "high",
+      "summary": "Перенос даты вылета по BK-1042.",
+      "suggested_reply": "Здравствуйте! Мы проверим возможность переноса вылета по бронированию BK-1042 на 16 декабря и в течение часа сообщим условия и стоимость обмена.",
+      "model": "support-smart",
+      "usage": {
+        "prompt_tokens": 302,
+        "completion_tokens": 65
+      },
+      "cost_usd": 0.1258,
+      "gateway": {
+        "model_group": "support-smart",
+        "attempted_retries": "0",
+        "attempted_fallbacks": "0"
+      }
+    }
+  }
+}

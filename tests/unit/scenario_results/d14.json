@@ -1,0 +1,568 @@
+{
+  "runs": [
+    {
+      "version": "baseline",
+      "active": "baseline",
+      "client": "cost-baseline",
+      "alias": "cost-baseline",
+      "team_id": "team-beta",
+      "calls": [
+        {
+          "ticket_id": "T-01",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 485,
+            "completion_tokens": 154
+          },
+          "cost_usd": 1.8825,
+          "reply": "Здравствуйте! Мы проверим возможность переноса вылета по бронированию BK-1042 на 16 декабря и в течение часа сообщим условия и стоимость обмена. Пока регистрация не открыта, перенос обычно возможен; итоговая доплата зависит от тарифа и наличия мест на новую дату. Если вариант вас устроит, мы оформим обмен и пришлём новую маршрутную квитанцию на почту из профиля.",
+          "error": null,
+          "duration_ms": 120.7
+        },
+        {
+          "ticket_id": "T-02",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 454,
+            "completion_tokens": 138
+          },
+          "cost_usd": 1.716,
+          "reply": "Здравствуйте! Видим ваш запрос по заказу BK-2087. Мы проверим обе операции и, если списание действительно задвоено, оформим возврат второго платежа. Возврат обычно поступает на карту в течение 3–5 рабочих дней, срок зависит от банка. Мы пришлём письмо с номером операции возврата, чтобы вам было проще найти её в выписке.",
+          "error": null,
+          "duration_ms": 64.7
+        },
+        {
+          "ticket_id": "T-03",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 440,
+            "completion_tokens": 147
+          },
+          "cost_usd": 1.7625000000000002,
+          "reply": "Здравствуйте! Проверьте, пожалуйста, папку «Спам» и правильность номера телефона в профиле. Если код так и не придёт, мы отправим его повторно вручную. После нескольких запросов подряд отправка кода может временно ограничиваться на 30 минут — это защита аккаунта. Если ограничение сработало, мы снимем его со своей стороны и подтвердим вход другим способом.",
+          "error": null,
+          "duration_ms": 65.9
+        },
+        {
+          "ticket_id": "T-04",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 447,
+            "completion_tokens": 145
+          },
+          "cost_usd": 1.758,
+          "reply": "Здравствуйте! Спасибо, что сообщили. Мы передали проблему с разделом «Мои поездки» разработчикам. Пока исправление готовится, бронирования можно посмотреть на сайте. Чтобы ускорить разбор, пришлите, пожалуйста, модель телефона и версию приложения из раздела «О программе». Как только выйдет обновление с исправлением, мы напишем вам.",
+          "error": null,
+          "duration_ms": 55.4
+        },
+        {
+          "ticket_id": "T-05",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 442,
+            "completion_tokens": 122
+          },
+          "cost_usd": 1.5779999999999998,
+          "reply": "Здравствуйте! Дополнительное место багажа в бронирование BK-1042 добавить можно. Мы рассчитаем стоимость и пришлём ссылку на оплату. Багаж дешевле оформлять заранее, чем в аэропорту, поэтому месяц до поездки — удобный срок. После оплаты обновлённая квитанция с багажом появится в разделе «Мои поездки».",
+          "error": null,
+          "duration_ms": 59.9
+        },
+        {
+          "ticket_id": "T-06",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 452,
+            "completion_tokens": 148
+          },
+          "cost_usd": 1.7879999999999998,
+          "reply": "Здравствуйте! Отмена тура BK-3310 за 20 дней даёт право на полный возврат. Мы проверим, на каком этапе платёж, и сообщим точную дату зачисления. Обычно возврат за тур проходит в два шага: сначала средства возвращает туроператор, затем мы перечисляем их на карту. Весь путь занимает до 10 рабочих дней; если срок уже прошёл, мы ускорим возврат через туроператора.",
+          "error": null,
+          "duration_ms": 166.4
+        },
+        {
+          "ticket_id": "T-07",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 435,
+            "completion_tokens": 125
+          },
+          "cost_usd": 1.5899999999999999,
+          "reply": "Здравствуйте! Сменить адрес можно в разделе «Профиль» → «Контакты»: введите новый адрес и подтвердите его по ссылке из письма. Пока новый адрес не подтверждён, письма продолжат приходить на старый. Подтверждения уже оформленных бронирований можно переотправить на новую почту из раздела «Мои поездки».",
+          "error": null,
+          "duration_ms": 165.3
+        },
+        {
+          "ticket_id": "T-08",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 449,
+            "completion_tokens": 139
+          },
+          "cost_usd": 1.7159999999999997,
+          "reply": "Здравствуйте! Мы продлили удержание брони BK-4521 на сутки, чтобы она не сгорела. Попробуйте оплатить в приложении или по ссылке, которую мы отправим на почту. Зависание на шаге подтверждения мы передали технической команде. Если оплата снова не пройдёт, ответьте на это письмо — оператор оформит оплату вместе с вами по телефону.",
+          "error": null,
+          "duration_ms": 128.2
+        },
+        {
+          "ticket_id": "T-09",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 461,
+            "completion_tokens": 139
+          },
+          "cost_usd": 1.734,
+          "reply": "Здравствуйте! Мы сверим бронирование BK-5120 с данными гостиницы и исправим дату заезда на 5 марта, после чего пришлём новое подтверждение. Если гостиница уже зарезервировала номер на другую дату, мы согласуем изменение с ней без доплаты с вашей стороны. Старое подтверждение после этого станет недействительным.",
+          "error": null,
+          "duration_ms": 75.5
+        },
+        {
+          "ticket_id": "T-10",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 432,
+            "completion_tokens": 118
+          },
+          "cost_usd": 1.533,
+          "reply": "Здравствуйте! Закрывающие документы по заказу BK-2087 мы подготовим и отправим на почту из профиля в течение двух рабочих дней. В комплект входят счёт, кассовый чек и акт об оказании услуг. Если бухгалтерии нужны реквизиты организации в документах, пришлите их ответом на это письмо.",
+          "error": null,
+          "duration_ms": 74.2
+        },
+        {
+          "ticket_id": "T-11",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "account",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 451,
+            "completion_tokens": 141
+          },
+          "cost_usd": 1.734,
+          "reply": "Здравствуйте! Мы завершили все активные сессии вашего аккаунта и вернули прежний номер телефона. Пожалуйста, сразу смените пароль. Рекомендуем включить вход по одноразовому коду и проверить, не менялись ли данные сохранённых пассажиров. Если вы заметите незнакомые бронирования, сообщите нам — мы отменим их без удержаний.",
+          "error": null,
+          "duration_ms": 52.7
+        },
+        {
+          "ticket_id": "T-12",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 445,
+            "completion_tokens": 126
+          },
+          "cost_usd": 1.6125,
+          "reply": "Здравствуйте! Спасибо за наблюдение. Мы передали ошибку со сбросом фильтра цены разработчикам и включили её в ближайшее исправление. Пока исправление не вышло, фильтр сохраняется, если сначала выбрать даты, а потом задать диапазон цен. Мы сообщим, когда обновление будет на сайте.",
+          "error": null,
+          "duration_ms": 58.0
+        },
+        {
+          "ticket_id": "T-13",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 447,
+            "completion_tokens": 130
+          },
+          "cost_usd": 1.6454999999999997,
+          "reply": "Здравствуйте! Мы нашли ваш платёж по заказу BK-6034 и вручную подтвердили оплату. Билеты будут выписаны в течение часа. Статус «не оплачено» возник из-за задержки ответа банка, деньги не потеряны. Как только билеты будут выписаны, маршрутная квитанция придёт на почту и появится в разделе «Мои поездки».",
+          "error": null,
+          "duration_ms": 62.8
+        },
+        {
+          "ticket_id": "T-14",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 463,
+            "completion_tokens": 156
+          },
+          "cost_usd": 1.8644999999999998,
+          "reply": "Здравствуйте! Из-за отмены рейса по BK-7002 вы можете бесплатно перейти на другой рейс или получить полный возврат. Мы подберём ближайшие варианты и пришлём их сегодня. Поскольку рейс отменила авиакомпания, обмен и возврат проходят без штрафов. Если подойдёт рейс другой авиакомпании, мы согласуем его с перевозчиком, а при возврате деньги вернутся на карту в течение 7 рабочих дней.",
+          "error": null,
+          "duration_ms": 59.2
+        },
+        {
+          "ticket_id": "T-15",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 443,
+            "completion_tokens": 125
+          },
+          "cost_usd": 1.6019999999999999,
+          "reply": "Здравствуйте! Мы отправили маршрутную квитанцию по заказу BK-7215 на почту из профиля. Проблему с кнопкой «Скачать PDF» передали разработчикам. Если письмо не пришло в течение 10 минут, проверьте папку «Спам». Квитанцию также можно открыть в приложении в разделе «Мои поездки» — там скачивание работает.",
+          "error": null,
+          "duration_ms": 72.6
+        },
+        {
+          "ticket_id": "T-16",
+          "status": 200,
+          "release": "baseline",
+          "model": "support-premium",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 475,
+            "completion_tokens": 128
+          },
+          "cost_usd": 1.6724999999999999,
+          "reply": "Здравствуйте! Мы отправили письмо для подтверждения нового адреса почты и удалили сохранённую карту из вашего профиля. Новая почта начнёт использоваться после перехода по ссылке из письма. Удалённую карту нельзя будет выбрать при оплате; при следующей покупке данные карты нужно будет ввести заново.",
+          "error": null,
+          "duration_ms": 58.6
+        }
+      ]
+    },
+    {
+      "version": "optimized",
+      "active": "optimized",
+      "client": "cost-optimized",
+      "alias": "cost-optimized",
+      "team_id": "team-alpha",
+      "calls": [
+        {
+          "ticket_id": "T-01",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 302,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.1258,
+          "reply": "Здравствуйте! Мы проверим возможность переноса вылета по бронированию BK-1042 на 16 декабря и в течение часа сообщим условия и стоимость обмена.",
+          "error": null,
+          "duration_ms": 84.7
+        },
+        {
+          "ticket_id": "T-02",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.1214,
+          "reply": "Здравствуйте! Видим ваш запрос по заказу BK-2087. Мы проверим обе операции и, если списание действительно задвоено, оформим возврат второго платежа.",
+          "error": null,
+          "duration_ms": 61.5
+        },
+        {
+          "ticket_id": "T-03",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 65
+          },
+          "cost_usd": 0.1203,
+          "reply": "Здравствуйте! Проверьте, пожалуйста, папку «Спам» и правильность номера телефона в профиле. Если код так и не придёт, мы отправим его повторно вручную.",
+          "error": null,
+          "duration_ms": 154.6
+        },
+        {
+          "ticket_id": "T-04",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 260,
+            "completion_tokens": 68
+          },
+          "cost_usd": 0.12490000000000001,
+          "reply": "Здравствуйте! Спасибо, что сообщили. Мы передали проблему с разделом «Мои поездки» разработчикам. Пока исправление готовится, бронирования можно посмотреть на сайте.",
+          "error": null,
+          "duration_ms": 98.1
+        },
+        {
+          "ticket_id": "T-05",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 260,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.11365,
+          "reply": "Здравствуйте! Дополнительное место багажа в бронирование BK-1042 добавить можно. Мы рассчитаем стоимость и пришлём ссылку на оплату.",
+          "error": null,
+          "duration_ms": 267.8
+        },
+        {
+          "ticket_id": "T-06",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 63
+          },
+          "cost_usd": 0.12025000000000001,
+          "reply": "Здравствуйте! Отмена тура BK-3310 за 20 дней даёт право на полный возврат. Мы проверим, на каком этапе платёж, и сообщим точную дату зачисления.",
+          "error": null,
+          "duration_ms": 308.0
+        },
+        {
+          "ticket_id": "T-07",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "account",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 58
+          },
+          "cost_usd": 0.10799999999999998,
+          "reply": "Здравствуйте! Сменить адрес можно в разделе «Профиль» → «Контакты»: введите новый адрес и подтвердите его по ссылке из письма.",
+          "error": null,
+          "duration_ms": 89.0
+        },
+        {
+          "ticket_id": "T-08",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 69
+          },
+          "cost_usd": 0.1252,
+          "reply": "Здравствуйте! Мы продлили удержание брони BK-4521 на сутки, чтобы она не сгорела. Попробуйте оплатить в приложении или по ссылке, которую мы отправим на почту.",
+          "error": null,
+          "duration_ms": 93.1
+        },
+        {
+          "ticket_id": "T-09",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 62
+          },
+          "cost_usd": 0.1193,
+          "reply": "Здравствуйте! Мы сверим бронирование BK-5120 с данными гостиницы и исправим дату заезда на 5 марта, после чего пришлём новое подтверждение.",
+          "error": null,
+          "duration_ms": 95.1
+        },
+        {
+          "ticket_id": "T-10",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "payment",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 250,
+            "completion_tokens": 58
+          },
+          "cost_usd": 0.10975,
+          "reply": "Здравствуйте! Закрывающие документы по заказу BK-2087 мы подготовим и отправим на почту из профиля в течение двух рабочих дней.",
+          "error": null,
+          "duration_ms": 145.6
+        },
+        {
+          "ticket_id": "T-11",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "account",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 269,
+            "completion_tokens": 59
+          },
+          "cost_usd": 0.11445,
+          "reply": "Здравствуйте! Мы завершили все активные сессии вашего аккаунта и вернули прежний номер телефона. Пожалуйста, сразу смените пароль.",
+          "error": null,
+          "duration_ms": 100.2
+        },
+        {
+          "ticket_id": "T-12",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "low",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.11375,
+          "reply": "Здравствуйте! Спасибо за наблюдение. Мы передали ошибку со сбросом фильтра цены разработчикам и включили её в ближайшее исправление.",
+          "error": null,
+          "duration_ms": 92.4
+        },
+        {
+          "ticket_id": "T-13",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 268,
+            "completion_tokens": 60
+          },
+          "cost_usd": 0.11074999999999999,
+          "reply": "Здравствуйте! Мы нашли ваш платёж по заказу BK-6034 и вручную подтвердили оплату. Билеты будут выписаны в течение часа.",
+          "error": null,
+          "duration_ms": 72.8
+        },
+        {
+          "ticket_id": "T-14",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "booking",
+          "priority": "high",
+          "usage": {
+            "prompt_tokens": 285,
+            "completion_tokens": 68
+          },
+          "cost_usd": 0.1315,
+          "reply": "Здравствуйте! Из-за отмены рейса по BK-7002 вы можете бесплатно перейти на другой рейс или получить полный возврат. Мы подберём ближайшие варианты и пришлём их сегодня.",
+          "error": null,
+          "duration_ms": 58.9
+        },
+        {
+          "ticket_id": "T-15",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "technical",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 261,
+            "completion_tokens": 66
+          },
+          "cost_usd": 0.11864999999999999,
+          "reply": "Здравствуйте! Мы отправили маршрутную квитанцию по заказу BK-7215 на почту из профиля. Проблему с кнопкой «Скачать PDF» передали разработчикам.",
+          "error": null,
+          "duration_ms": 106.6
+        },
+        {
+          "ticket_id": "T-16",
+          "status": 200,
+          "release": "optimized",
+          "model": "support-smart",
+          "category": "account",
+          "priority": "medium",
+          "usage": {
+            "prompt_tokens": 288,
+            "completion_tokens": 59
+          },
+          "cost_usd": 0.11384999999999999,
+          "reply": "Здравствуйте! Мы отправили письмо для подтверждения нового адреса почты и удалили сохранённую карту из вашего профиля.",
+          "error": null,
+          "duration_ms": 78.2
+        }
+      ]
+    }
+  ],
+  "release_b": {
+    "from": "baseline",
+    "to": "optimized"
+  },
+  "rollback": {
+    "from": "optimized",
+    "to": "baseline",
+    "ticket_id": "T-04",
+    "call": {
+      "status": 200,
+      "request_id_header": "1c0fe6d3-79ab-46d5-9a38-6f112ee5d2f8",
+      "body": {
+        "request_id": "1c0fe6d3-79ab-46d5-9a38-6f112ee5d2f8",
+        "category": "technical",
+        "priority": "medium",
+        "summary": "Мобильное приложение аварийно закрывается при открытии раздела «Мои поездки»; переустановка не помогла, клиент не может посмотреть свои бронирования в приложении.",
+        "suggested_reply": "Здравствуйте! Спасибо, что сообщили. Мы передали проблему с разделом «Мои поездки» разработчикам. Пока исправление готовится, бронирования можно посмотреть на сайте. Чтобы ускорить разбор, пришлите, пожалуйста, модель телефона и версию приложения из раздела «О программе». Как только выйдет обновление с исправлением, мы напишем вам.",
+        "model": "support-premium",
+        "usage": {
+          "prompt_tokens": 447,
+          "completion_tokens": 145
+        },
+        "cost_usd": 1.758,
+        "gateway": {
+          "model_group": "support-premium",
+          "attempted_retries": "0",
+          "attempted_fallbacks": "0"
+        },
+        "release": "baseline"
+      },
+      "duration_ms": 69.2
+    },
+    "active_after": "baseline"
+  }
+}

@@ -1,0 +1,7 @@
+# Build context of app/Dockerfile (the repository root): only what the image
+# needs, so .env, .env.keys and other local files never reach the builder.
+*
+!pyproject.toml
+!uv.lock
+!app/src/
+**/__pycache__

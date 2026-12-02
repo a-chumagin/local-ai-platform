@@ -1,0 +1,60 @@
+{
+  "fast": {
+    "model": "support-fast",
+    "call": {
+      "status": 200,
+      "request_id_header": "1a1c4c16-69b2-43b6-97bf-833ceaac38c9",
+      "body": {
+        "request_id": "1a1c4c16-69b2-43b6-97bf-833ceaac38c9",
+        "category": "account",
+        "priority": "low",
+        "summary": "Вопрос по входу в аккаунт.",
+        "suggested_reply": null,
+        "model": "support-fast",
+        "usage": {
+          "prompt_tokens": 107,
+          "completion_tokens": 21
+        },
+        "cost_usd": 0.0085,
+        "gateway": {
+          "model_group": "support-fast",
+          "attempted_retries": "0",
+          "attempted_fallbacks": "0"
+        }
+      }
+    },
+    "label": {
+      "category": "technical",
+      "priority": "medium"
+    }
+  },
+  "smart": {
+    "model": "support-smart",
+    "call": {
+      "status": 200,
+      "request_id_header": "17283899-07c9-43f0-a175-c673b227f821",
+      "body": {
+        "request_id": "17283899-07c9-43f0-a175-c673b227f821",
+        "category": "technical",
+        "priority": "medium",
+        "summary": "Мобильное приложение падает при открытии раздела «Мои поездки».",
+        "suggested_reply": null,
+        "model": "support-smart",
+        "usage": {
+          "prompt_tokens": 107,
+          "completion_tokens": 32
+        },
+        "cost_usd": 0.0801,
+        "gateway": {
+          "model_group": "support-smart",
+          "attempted_retries": "0",
+          "attempted_fallbacks": "0"
+        }
+      }
+    },
+    "label": {
+      "category": "technical",
+      "priority": "medium"
+    }
+  }
+}
